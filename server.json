@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "food.macros/mcp",
-  "title": "macros.food Global Food Search, Recipe Physics & Nutrition MCP",
-  "description": "Free public Streamable HTTP MCP server (8 tools) for 4.95M+ verified foods, typed multilingual meal resolution, meal NLP, barcode lookup, portions, smart swaps, and deterministic recipe calculation — plus optional OAuth 2.1 PKCE private diary MCP (/me/mcp).",
+  "title": "macros.food — Verified Global Food Search & Nutrition MCP",
+  "description": "Keyless nutrition MCP for 4.95M+ verified foods, barcodes, portions, smart swaps & recipe physics.",
   "version": "1.2.0",
   "websiteUrl": "https://macros.food/developers",
   "repository": {
