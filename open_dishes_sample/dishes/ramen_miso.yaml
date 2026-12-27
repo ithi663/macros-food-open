@@ -1,0 +1,194 @@
+schema_version: dish_formula.v1
+id: open_dish:ramen_miso
+version: 1
+canonical_family: ramen
+variant_label: Hokkaido Sapporo Miso & Corn Ramen
+names:
+  en: Miso Ramen
+  ja: 味噌ラーメン
+cuisines:
+- japanese
+- east_asian
+servings: 2.0
+default_portion:
+  label: 1 bowl
+  grams: 560.0
+  basis: fixed_mass
+editable_levers: []
+components:
+- name: main
+  label: Main dish
+  method: simmer_soup
+  moisture_change_pct: -6.0
+  fat_change_pct: -4.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: usda_sr_legacy:172884
+    label: Rich chicken / pork broth
+    grams: 720.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_sr_legacy:169731
+    label: Ramen noodles, dry
+    grams: 160.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: pasta_dry
+    retention_code: null
+  - food_id: usda_sr_legacy:167902
+    label: Ground pork, sautéed, raw
+    grams: 120.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: beef_pork
+    retention_code: null
+  - food_id: usda_sr_legacy:172442
+    label: Fermented miso paste
+    grams: 55.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:169998
+    label: Sweet corn kernels
+    grams: 60.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:169957
+    label: Bean sprouts
+    grams: 60.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:173410
+    label: Butter pat
+    grams: 15.0
+    state: garnish
+    role: consumed
+    refuse_pct: 0.0
+    food_group: oils_fats
+    retention_code: null
+  - food_id: usda_sr_legacy:171016
+    label: Sesame oil
+    grams: 10.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: oils_fats
+    retention_code: null
+  - food_id: usda_foundation:1104647
+    label: Garlic
+    grams: 8.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:169231
+    label: Fresh ginger
+    grams: 8.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170005
+    label: Scallions
+    grams: 20.0
+    state: garnish
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+patches: {}
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: modeled
+  evidence_unique_domains: 29
+  calibration_median_err_pct: null
+  formula_ref: dish:ramen_miso@v1+gold:v4-20261224
+  source_yaml_path: dishes/ramen_miso.yaml
+  license_attribution:
+  - USDA CC0
+allergen_evidence:
+  contains:
+  - eggs
+  - gluten
+  - milk
+  - sesame
+  - soy
+  - wheat
+  unknown_ingredients:
+  - Fermented miso paste
+  - Ramen noodles, dry
+  - Rich chicken / pork broth
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 24
+  kcal:
+  - 47.1
+  - 116.2
+  protein_g:
+  - 2.7
+  - 6.4
+  carbs_g:
+  - 3.9
+  - 8.6
+  fat_g:
+  - 1.9
+  - 4.5
+regional_variants:
+- canonical_id: open_dish:ramen_shoyu
+  variant_label: Japanese Shoyu Ramen
+  name: Shoyu Ramen
+  kcal_100g: 152.5
+  protein_g_100g: 6.2
+  carbs_g_100g: 13.1
+  fat_g_100g: 8.2
+  evidence_unique_domains: 1197
+  mass_basis: modeled
+- canonical_id: open_dish:ramen_tonkotsu
+  variant_label: Kyushu Rich Pork-Broth Chashu Ramen (Tonkotsu)
+  name: Tonkotsu Ramen
+  kcal_100g: 179.0
+  protein_g_100g: 6.3
+  carbs_g_100g: 12.8
+  fat_g_100g: 11.2
+  evidence_unique_domains: 29
+  mass_basis: modeled
+micronutrient_coverage:
+  calcium_mg: 98.5
+  cholesterol_mg: 82.1
+  folate_ug: 98.5
+  iron_mg: 98.5
+  magnesium_mg: 98.5
+  monounsaturated_fat_g: 99.4
+  niacin_b3_mg: 98.5
+  phosphorus_mg: 98.5
+  polyunsaturated_fat_g: 99.4
+  potassium_mg: 98.5
+  riboflavin_b2_mg: 98.5
+  selenium_ug: 99.2
+  thiamin_b1_mg: 98.5
+  trans_fat_g: 14.2
+  vitamin_a_ug: 97.9
+  vitamin_b12_ug: 28.3
+  vitamin_b6_mg: 98.5
+  vitamin_c_mg: 80.6
+  vitamin_d_ug: 12.9
+  vitamin_e_mg: 89.6
+  vitamin_k_ug: 89.6
+  zinc_mg: 98.5

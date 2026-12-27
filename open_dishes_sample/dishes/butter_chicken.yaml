@@ -1,0 +1,169 @@
+schema_version: dish_formula.v1
+id: open_dish:butter_chicken
+version: 1
+canonical_family: butter_chicken
+variant_label: North Indian Butter Chicken (Murgh Makhani)
+names:
+  en: Butter Chicken (Murgh Makhani)
+  hi: बटर चिकन
+cuisines:
+- indian
+- south_asian
+servings: 4.0
+default_portion:
+  label: 1 serving
+  grams: 310.0
+  basis: fixed_mass
+editable_levers: []
+components:
+- name: main
+  label: Main dish
+  method: simmer_soup
+  moisture_change_pct: -14.0
+  fat_change_pct: -2.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: usda_foundation:2646171
+    label: Chicken thighs, boneless
+    grams: 600.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: meat_poultry
+    retention_code: null
+  - food_id: usda_foundation:2685581
+    label: Crushed tomatoes
+    grams: 450.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:173410
+    label: Butter
+    grams: 65.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: oils_fats
+    retention_code: null
+  - food_id: usda_sr_legacy:170859
+    label: Heavy cream
+    grams: 120.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: dairy
+    retention_code: null
+  - food_id: usda_foundation:2259793
+    label: Plain yogurt
+    grams: 90.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: dairy
+    retention_code: null
+  - food_id: usda_sr_legacy:170000
+    label: Yellow onion
+    grams: 130.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:169231
+    label: Fresh ginger
+    grams: 18.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_foundation:1104647
+    label: Garlic
+    grams: 15.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: uk_cofid:13-829
+    label: Garam masala
+    grams: 12.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_foundation:746784
+    label: Sugar
+    grams: 8.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:173468
+    label: Table salt
+    grams: 7.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+patches: {}
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: modeled
+  evidence_unique_domains: 799
+  calibration_median_err_pct: null
+  formula_ref: dish:butter_chicken@v1+gold:v4-20261224
+  source_yaml_path: dishes/butter_chicken.yaml
+  license_attribution:
+  - UK CoFID OGL-3.0
+  - USDA CC0
+allergen_evidence:
+  contains:
+  - milk
+  unknown_ingredients: []
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 60
+  kcal:
+  - 143.9
+  - 223.4
+  protein_g:
+  - 9.6
+  - 14.4
+  carbs_g:
+  - 5.1
+  - 11.8
+  fat_g:
+  - 6.8
+  - 15.8
+regional_variants: []
+micronutrient_coverage:
+  calcium_mg: 99.0
+  cholesterol_mg: 57.8
+  folate_ug: 22.0
+  iron_mg: 93.1
+  magnesium_mg: 99.0
+  monounsaturated_fat_g: 67.5
+  niacin_b3_mg: 28.7
+  phosphorus_mg: 98.0
+  polyunsaturated_fat_g: 61.6
+  potassium_mg: 99.0
+  riboflavin_b2_mg: 28.7
+  selenium_ug: 23.4
+  thiamin_b1_mg: 28.7
+  trans_fat_g: 51.8
+  vitamin_a_ug: 18.9
+  vitamin_b12_ug: 12.2
+  vitamin_b6_mg: 27.9
+  vitamin_c_mg: 48.4
+  vitamin_d_ug: 13.9
+  vitamin_e_mg: 22.0
+  vitamin_k_ug: 27.9
+  zinc_mg: 99.0

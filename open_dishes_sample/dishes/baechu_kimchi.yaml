@@ -1,0 +1,153 @@
+schema_version: dish_formula.v1
+id: open_dish:baechu_kimchi
+version: 1
+canonical_family: kimchi
+variant_label: Traditional Korean Fermented Napa Cabbage Kimchi (Baechu Kimchi)
+names:
+  en: Baechu Kimchi (Napa Cabbage Kimchi)
+  ko: 배추김치
+cuisines:
+- korean
+- east_asian
+servings: 8.0
+default_portion:
+  label: 1 banchan serving
+  grams: 90.0
+  basis: fixed_mass
+editable_levers: []
+components:
+- name: main
+  label: Main dish
+  method: raw
+  moisture_change_pct: 0.0
+  fat_change_pct: 0.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: usda_sr_legacy:169975
+    label: Salted napa cabbage leaves
+    grams: 520.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:169276
+    label: Julienne Korean radish
+    grams: 110.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170005
+    label: Cut green scallions
+    grams: 50.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:171319
+    label: Korean gochugaru red chili flakes
+    grams: 38.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:174531
+    label: Korean anchovy fish sauce
+    grams: 30.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_foundation:1104647
+    label: Minced garlic
+    grams: 24.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:169231
+    label: Grated ginger
+    grams: 12.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:169118
+    label: Grated Asian pear
+    grams: 45.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: fruits
+    retention_code: null
+  - food_id: usda_foundation:1104867
+    label: Glutinous rice flour porridge binder
+    grams: 12.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: breads_baked
+    retention_code: null
+  - food_id: usda_foundation:746784
+    label: Sugar
+    grams: 8.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:173468
+    label: Sea salt
+    grams: 8.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+patches: {}
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: modeled
+  evidence_unique_domains: null
+  calibration_median_err_pct: null
+  formula_ref: dish:baechu_kimchi@v1+gold:v5-20261226
+  source_yaml_path: dishes/baechu_kimchi.yaml
+  license_attribution:
+  - USDA CC0
+allergen_evidence:
+  contains:
+  - fish
+  - gluten
+  unknown_ingredients:
+  - Korean anchovy fish sauce
+variance_p25_p75: null
+regional_variants: []
+micronutrient_coverage:
+  calcium_mg: 97.2
+  folate_ug: 93.9
+  iron_mg: 97.2
+  magnesium_mg: 97.2
+  monounsaturated_fat_g: 93.9
+  niacin_b3_mg: 95.3
+  phosphorus_mg: 95.3
+  polyunsaturated_fat_g: 93.9
+  potassium_mg: 97.2
+  riboflavin_b2_mg: 93.9
+  selenium_ug: 99.1
+  thiamin_b1_mg: 95.3
+  vitamin_a_ug: 79.7
+  vitamin_b12_ug: 3.5
+  vitamin_b6_mg: 95.3
+  vitamin_c_mg: 96.7
+  vitamin_e_mg: 77.6
+  vitamin_k_ug: 90.4
+  zinc_mg: 97.2

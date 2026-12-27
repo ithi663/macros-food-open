@@ -1,0 +1,153 @@
+schema_version: dish_formula.v1
+id: open_dish:kimchi_jjigae
+version: 1
+canonical_family: kimchi_jjigae
+variant_label: Korean Pork & Tofu Kimchi Stew
+names:
+  en: Kimchi Jjigae (Kimchi Stew)
+  ko: 김치찌개
+cuisines:
+- korean
+- east_asian
+servings: 3.0
+default_portion:
+  label: 1 bowl
+  grams: 380.0
+  basis: fixed_mass
+editable_levers: []
+components:
+- name: main
+  label: Main dish
+  method: simmer_soup
+  moisture_change_pct: -12.0
+  fat_change_pct: -4.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: usda_sr_legacy:170392
+    label: Napa cabbage kimchi
+    grams: 350.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:167812
+    label: Pork belly, sliced
+    grams: 220.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: beef_pork
+    retention_code: null
+  - food_id: usda_sr_legacy:172475
+    label: Firm tofu, sliced
+    grams: 200.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170000
+    label: Yellow onion
+    grams: 80.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170005
+    label: Scallions
+    grams: 30.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_foundation:1104647
+    label: Garlic, minced
+    grams: 12.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:171186
+    label: Gochujang / chili paste
+    grams: 20.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:171016
+    label: Sesame oil
+    grams: 10.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: oils_fats
+    retention_code: null
+  - food_id: usda_sr_legacy:173647
+    label: Water / anchovy broth
+    grams: 500.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+patches: {}
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: modeled
+  evidence_unique_domains: 43
+  calibration_median_err_pct: null
+  formula_ref: dish:kimchi_jjigae@v1+gold:v4-20261224
+  source_yaml_path: dishes/kimchi_jjigae.yaml
+  license_attribution:
+  - USDA CC0
+allergen_evidence:
+  contains:
+  - sesame
+  - soy
+  unknown_ingredients:
+  - Gochujang / chili paste
+  - Napa cabbage kimchi
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 41
+  kcal:
+  - 63.8
+  - 202.4
+  protein_g:
+  - 4.1
+  - 7.7
+  carbs_g:
+  - 2.6
+  - 8.7
+  fat_g:
+  - 2.7
+  - 12.2
+regional_variants: []
+micronutrient_coverage:
+  calcium_mg: 98.5
+  cholesterol_mg: 15.5
+  folate_ug: 63.3
+  iron_mg: 63.3
+  magnesium_mg: 98.5
+  monounsaturated_fat_g: 62.6
+  niacin_b3_mg: 63.3
+  phosphorus_mg: 63.3
+  polyunsaturated_fat_g: 62.6
+  potassium_mg: 63.3
+  riboflavin_b2_mg: 63.3
+  selenium_ug: 64.1
+  thiamin_b1_mg: 63.3
+  vitamin_a_ug: 43.6
+  vitamin_b12_ug: 15.5
+  vitamin_b6_mg: 63.3
+  vitamin_c_mg: 39.5
+  vitamin_e_mg: 49.9
+  vitamin_k_ug: 34.5
+  zinc_mg: 98.5

@@ -1,0 +1,77 @@
+# Smithery configuration for the remote macros.food Streamable HTTP MCP server.
+# Public endpoint: https://api.macros.food/mcp (MCP 2025-06-18 / 2025-03-26, JSON-RPC 2.0, 8 tools, keyless)
+# Optional protected private diary endpoint: https://api.macros.food/me/mcp
+#   (OAuth 2.1 PKCE S256 + RFC 9728 discovery at /.well-known/oauth-protected-resource/me/mcp, 6 tools)
+# Copy to repository root if registering via GitHub repo auto-discovery, or submit
+# https://api.macros.food/mcp directly at https://smithery.ai/new.
+
+startCommand:
+  type: http
+  configSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      apiKey:
+        type: string
+        title: API Key (Optional)
+        description: >-
+          Optional free macros.food API key (1,000 units/day, 60 req/min) sent via
+          the X-API-Key header. Leave empty to use the keyless public tier (250 units/day, 30 req/min).
+  exampleConfig: {}
+
+# ---------------------------------------------------------------------------
+# Smithery Listing Copy (for https://smithery.ai/new submission form)
+# ---------------------------------------------------------------------------
+# Display Name: macros.food — Global Food Search, Recipe Physics & Nutrition
+# Qualified Name: macros-food
+# Remote MCP URL (Public): https://api.macros.food/mcp
+# Remote MCP URL (Optional Private Diary, OAuth 2.1 PKCE): https://api.macros.food/me/mcp
+# Protected Resource Metadata: https://api.macros.food/.well-known/oauth-protected-resource/me/mcp
+# Homepage: https://macros.food
+# Documentation: https://macros.food/developers
+# Methodology & Licenses: https://macros.food/methodology
+# Verified Changelog: https://macros.food/changelog
+# Public Companion Repository: https://github.com/ithi663/macros-food-open
+#
+# Short Description (<= 160 chars):
+#   Search 4.95M+ verified foods, resolve multilingual meals, scan barcodes,
+#   convert portions, find smart swaps, and run cooking-physics recipe math over MCP.
+#
+# Full Description:
+#   macros.food exposes a fast, verifiable pure-Rust nutrition engine over public
+#   Streamable HTTP MCP (JSON-RPC 2.0, MCP 2025-06-18 / 2025-03-26). Query 4.95M+
+#   verified foods across 15 permitted national laboratory composition tables
+#   spanning 13 countries (USDA Foundation/SR Legacy/FNDDS, German BLS 4.0,
+#   UK CoFID, France ANSES CIQUAL, Switzerland FCDB, Health Canada CNF, FSANZ
+#   Australia, Japan MEXT, South Korea MFDS, Taiwan FDA 8543, Sweden
+#   Livsmedelsverket, Norway Matvaretabellen, Denmark DTU Frida), 128 global
+#   restaurant chains, branded retail barcodes (Open Food Facts ODbL-1.0 / USDA),
+#   and 1,040 reviewed Open Dishes with 23 lab micronutrients, 15 EU/US allergens,
+#   and direct citation permalinks.
+#
+#   Exposed Public MCP Tools (8 — keyless, no account required):
+#   - search_food: Hybrid BM25 + semantic + quantified search with country bias,
+#     allergen/diet/macro filters, trust scores, micronutrients, and portions.
+#   - parse_meal: Decompose multi-item natural-language meals with explicit
+#     mass_basis, unresolved_count, and incomplete_nutrients honesty flags.
+#   - resolve_meal: Typed multilingual meal & food intent resolver across 8+
+#     language groups returning calibrated match_probability, fail-closed strict
+#     allergen checks, and targeted clarifications (resolved | needs_clarification | partial).
+#   - lookup_barcode: Sub-millisecond EAN-8 / UPC-A / EAN-13 / GTIN-14 lookup
+#     with automatic US leading-zero normalization.
+#   - convert_portion: Convert household/mass/volume units (cup, tbsp, slice,
+#     medium avocado, scoop, oz) into grams and scaled macros without silent fallbacks.
+#   - compare_foods: Side-by-side macro, fiber, sugar, sodium, trust score, and
+#     serving comparison for 2 to 5 foods.
+#   - find_alternatives: Sub-millisecond semantic Smart Swaps ranked by macro goal
+#     (higher_protein, lower_kcal, lower_sugar, lower_fat, lower_carb, balanced).
+#   - calculate_recipe: Deterministic single-Rust cooking physics compiler with
+#     USDA/INFOODS moisture/fat yields, USDA Rel. 6 retention, and allergen evidence.
+#
+#   Optional Private Diary MCP (/me/mcp — OAuth 2.1 PKCE + RFC 9728, 6 tools):
+#   - preview_meal, commit_meal, list_changes, amend_meal, remove_meal, get_day_totals
+#   - Strict per-account PostgreSQL RLS, scoped consent (diary:append/read/edit/delete,
+#     totals:read, recipes:read), and exactly-once idempotent meal commits.
+#
+# Categories / Tags: nutrition, food, health, fitness, barcode, meal-tracking, recipes, data
+# SEO Policy Note: Do NOT embed reciprocal directory badges on macros.food or README.md.

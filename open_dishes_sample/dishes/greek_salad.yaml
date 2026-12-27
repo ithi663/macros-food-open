@@ -1,0 +1,159 @@
+schema_version: dish_formula.v1
+id: open_dish:greek_salad
+version: 1
+canonical_family: greek_salad
+variant_label: Greek Village Salad (Horiatiki)
+names:
+  en: Greek Salad (Horiatiki)
+  el: Χωριάτικη σαλάτα
+cuisines:
+- greek
+- mediterranean
+servings: 4.0
+default_portion:
+  label: 1 bowl
+  grams: 250.0
+  basis: fixed_mass
+editable_levers: []
+components:
+- name: main
+  label: Main dish
+  method: raw
+  moisture_change_pct: 0.0
+  fat_change_pct: 0.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: usda_sr_legacy:170457
+    label: Ripe tomatoes, wedged
+    grams: 400.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_foundation:2346406
+    label: Cucumber, chunked
+    grams: 250.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:173420
+    label: Feta cheese
+    grams: 150.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: dairy
+    retention_code: null
+  - food_id: usda_sr_legacy:170108
+    label: Bell pepper, sliced
+    grams: 100.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170000
+    label: Red onion, sliced
+    grams: 60.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:169094
+    label: Kalamata olives
+    grams: 60.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: fruits
+    retention_code: null
+  - food_id: usda_sr_legacy:171413
+    label: Extra virgin olive oil
+    grams: 45.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: oils_fats
+    retention_code: null
+  - food_id: usda_sr_legacy:172240
+    label: Red wine vinegar
+    grams: 15.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_sr_legacy:171328
+    label: Dried oregano
+    grams: 2.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:173468
+    label: Salt
+    grams: 3.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+patches: {}
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: measured
+  evidence_unique_domains: 670
+  calibration_median_err_pct: null
+  formula_ref: dish:greek_salad@v1+gold:v4-20261224
+  source_yaml_path: dishes/greek_salad.yaml
+  license_attribution:
+  - USDA CC0
+allergen_evidence:
+  contains:
+  - milk
+  unknown_ingredients: []
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 60
+  kcal:
+  - 91.1
+  - 153.8
+  protein_g:
+  - 2.3
+  - 4.3
+  carbs_g:
+  - 4.6
+  - 9.4
+  fat_g:
+  - 5.7
+  - 11.9
+regional_variants: []
+micronutrient_coverage:
+  calcium_mg: 100.0
+  cholesterol_mg: 13.8
+  folate_ug: 65.6
+  iron_mg: 77.0
+  magnesium_mg: 95.9
+  monounsaturated_fat_g: 75.3
+  niacin_b3_mg: 71.2
+  phosphorus_mg: 95.6
+  polyunsaturated_fat_g: 75.3
+  potassium_mg: 100.0
+  riboflavin_b2_mg: 65.6
+  selenium_ug: 34.6
+  thiamin_b1_mg: 71.2
+  vitamin_a_ug: 65.6
+  vitamin_b12_ug: 13.8
+  vitamin_b6_mg: 71.2
+  vitamin_c_mg: 58.7
+  vitamin_d_ug: 13.8
+  vitamin_e_mg: 75.3
+  vitamin_k_ug: 98.3
+  zinc_mg: 95.9

@@ -1,0 +1,193 @@
+schema_version: dish_formula.v1
+id: open_dish:jollof_rice_chicken
+version: 1
+canonical_family: jollof_rice
+variant_label: West African Chicken Jollof Rice
+names:
+  en: Jollof Rice (Chicken)
+cuisines:
+- nigerian
+- ghanaian
+- west_african
+- african
+servings: 5.0
+default_portion:
+  label: 1 plate
+  grams: 340.0
+  basis: fixed_mass
+editable_levers: []
+components:
+- name: main
+  label: Main dish
+  method: boiled
+  moisture_change_pct: -14.0
+  fat_change_pct: -2.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: usda_sr_legacy:168877
+    label: Long-grain white rice, dry
+    grams: 450.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: grains_dry
+    retention_code: null
+  - food_id: usda_foundation:2646171
+    label: Chicken thighs, cubed, raw
+    grams: 500.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: meat_poultry
+    retention_code: null
+  - food_id: usda_foundation:2685581
+    label: Crushed plum tomatoes
+    grams: 400.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170108
+    label: Red bell peppers, blended
+    grams: 180.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170000
+    label: Red onions
+    grams: 160.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170459
+    label: Tomato paste
+    grams: 50.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:171411
+    label: Vegetable oil
+    grams: 55.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: oils_fats
+    retention_code: null
+  - food_id: usda_sr_legacy:172884
+    label: Chicken broth
+    grams: 650.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_sr_legacy:169231
+    label: Fresh ginger
+    grams: 15.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_foundation:1104647
+    label: Garlic
+    grams: 12.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170924
+    label: Curry powder
+    grams: 6.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:170938
+    label: Dried thyme
+    grams: 3.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:173468
+    label: Table salt
+    grams: 8.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+patches: {}
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: modeled
+  evidence_unique_domains: 29
+  calibration_median_err_pct: null
+  formula_ref: dish:jollof_rice_chicken@v1+gold:v4-20261224
+  source_yaml_path: dishes/jollof_rice_chicken.yaml
+  license_attribution:
+  - USDA CC0
+allergen_evidence:
+  contains:
+  - soy
+  unknown_ingredients:
+  - Chicken broth
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 27
+  kcal:
+  - 131.8
+  - 183.7
+  protein_g:
+  - 2.9
+  - 5.0
+  carbs_g:
+  - 17.8
+  - 29.6
+  fat_g:
+  - 4.4
+  - 6.6
+regional_variants:
+- canonical_id: open_dish:jollof_rice
+  variant_label: West African Tomato Jollof Rice
+  name: Jollof Rice
+  kcal_100g: 176.6
+  protein_g_100g: 3.8
+  carbs_g_100g: 28.9
+  fat_g_100g: 5.1
+  evidence_unique_domains: 90
+  mass_basis: modeled
+micronutrient_coverage:
+  calcium_mg: 97.3
+  cholesterol_mg: 46.2
+  folate_ug: 60.8
+  iron_mg: 99.5
+  magnesium_mg: 97.3
+  monounsaturated_fat_g: 83.1
+  niacin_b3_mg: 60.8
+  phosphorus_mg: 97.0
+  polyunsaturated_fat_g: 83.1
+  potassium_mg: 97.3
+  riboflavin_b2_mg: 60.8
+  selenium_ug: 61.6
+  thiamin_b1_mg: 60.8
+  trans_fat_g: 22.3
+  vitamin_a_ug: 35.7
+  vitamin_b6_mg: 60.8
+  vitamin_c_mg: 59.3
+  vitamin_e_mg: 63.0
+  vitamin_k_ug: 63.0
+  zinc_mg: 99.5

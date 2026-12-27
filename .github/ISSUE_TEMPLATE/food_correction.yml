@@ -1,0 +1,44 @@
+name: Food, Barcode, or Dish Correction
+description: Report an inaccurate nutrition label, outdated barcode, missing household portion, allergen gap, or Open Dish formula improvement.
+title: "[Data Fix]: "
+labels: ["data-correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help keep **macros.food** accurate and auditable! Please include the `canonical_id` or `macros.food/f/...` permalink and a primary reference (package photo link, manufacturer nutrition sheet, or national lab entry).
+  - type: input
+    id: food_id
+    attributes:
+      label: Canonical ID, Permalink, or Barcode
+      description: e.g., `open_dish:borscht_beef`, `https://macros.food/f/...`, or EAN/UPC barcode `3017620422003`
+      placeholder: "open_dish:borscht_beef or 3017620422003"
+    validations:
+      required: true
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Correction Category
+      options:
+        - Macro / Calorie discrepancy
+        - Allergen or diet tag gap
+        - Outdated or mismatched barcode
+        - Missing or inaccurate household portion weight
+        - Open Dish recipe / regional variant improvement
+        - Provenance / license attribution fix
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What is currently shown vs. expected?
+      description: Include basis (per 100 g vs. per serving) and expected values.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Primary Evidence / Source Link
+      description: Link to manufacturer nutrition PDF, official national lab record, or reference recipe.
+    validations:
+      required: true

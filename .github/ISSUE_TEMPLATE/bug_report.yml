@@ -1,0 +1,31 @@
+name: SDK, API, or MCP Bug Report
+description: Report a bug in the Python SDK, TypeScript SDK, MCP manifests, or public REST/MCP behavior.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Python SDK (macros-food)
+        - TypeScript SDK (@macros-food/sdk)
+        - Public MCP Server (https://api.macros.food/mcp)
+        - Optional Private Diary MCP (/me/mcp)
+        - Public REST API (/v1/*)
+        - Public Verification Script (evals/public_verify.py)
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction
+      description: Paste the exact query, SDK snippet, or JSON-RPC request (omit any personal API keys or Bearer tokens).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+    validations:
+      required: true

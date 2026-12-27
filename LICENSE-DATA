@@ -1,0 +1,24 @@
+Data & Reference Formula Licensing — macros.food
+
+1. Code, SDKs, Verification Scripts, and Schemas (`sdks/`, `evals/`, `mcp/`, `open_dishes_sample/schema.json`)
+   Licensed under the MIT License (see `LICENSE`).
+
+2. Flagship Reference Open Dishes (`open_dishes_sample/dishes/*.yaml`)
+   Licensed under the Creative Commons Attribution 4.0 International License (CC-BY-4.0):
+   https://creativecommons.org/licenses/by/4.0/
+
+   Attribution requirement:
+   Please credit "macros.food (https://macros.food)" and preserve the upstream national
+   laboratory license attributions recorded in each formula's `provenance.license_attribution`
+   field (e.g., USDA CC0, UK CoFID OGL-3.0, French CIQUAL Etalab-2.0).
+
+3. Upstream National Laboratory & Branded Data Sources
+   Individual nutrient records returned by the live macros.food web app, REST API, and MCP
+   server remain subject to their respective upstream open-data licenses as documented in
+   `docs/SOURCES_AND_LICENSES.md` and surfaced per record via `license_attribution` and
+   `source_url`.
+
+4. Full Compiled Catalog & Bulk Snapshots
+   The 30 YAML files in `open_dishes_sample/dishes/` are a public reference showcase.
+   Automated bulk extraction of the live macros.food index is prohibited; see
+   https://macros.food/terms for interactive API terms and commercial Scale snapshot licensing.

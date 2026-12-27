@@ -1,0 +1,152 @@
+schema_version: dish_formula.v1
+id: open_dish:hummus_classic
+version: 1
+canonical_family: hummus
+variant_label: Levantine Chickpea & Tahini Hummus
+names:
+  en: Classic Hummus
+  ar: حمص
+  fr: Houmous
+  ru: Хумус
+cuisines:
+- middle_eastern
+- levantine
+- mediterranean
+servings: 6.0
+default_portion:
+  label: 2 tbsp
+  grams: 60.0
+  basis: fixed_mass
+editable_levers: []
+components:
+- name: main
+  label: Main dish
+  method: raw
+  moisture_change_pct: 0.0
+  fat_change_pct: 0.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: usda_sr_legacy:173799
+    label: Chickpeas, cooked
+    grams: 320.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_foundation:2262073
+    label: Sesame tahini
+    grams: 75.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: nuts_seeds
+    retention_code: null
+  - food_id: usda_sr_legacy:171413
+    label: Extra virgin olive oil
+    grams: 35.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: oils_fats
+    retention_code: null
+  - food_id: usda_sr_legacy:167747
+    label: Fresh lemon juice
+    grams: 35.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_sr_legacy:173647
+    label: Cold water / aquafaba
+    grams: 45.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_foundation:1104647
+    label: Garlic
+    grams: 8.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170923
+    label: Ground cumin
+    grams: 3.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:173468
+    label: Salt
+    grams: 4.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+patches: {}
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: measured
+  evidence_unique_domains: 3779
+  calibration_median_err_pct: null
+  formula_ref: dish:hummus_classic@v1+gold:v4-20261224
+  source_yaml_path: dishes/hummus_classic.yaml
+  license_attribution:
+  - USDA CC0
+allergen_evidence:
+  contains:
+  - sesame
+  unknown_ingredients: []
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 60
+  kcal:
+  - 119.6
+  - 251.4
+  protein_g:
+  - 4.0
+  - 6.7
+  carbs_g:
+  - 8.9
+  - 16.9
+  fat_g:
+  - 5.7
+  - 19.9
+regional_variants:
+- canonical_id: open_dish:hummus_roasted_garlic
+  variant_label: Roasted Garlic & Paprika Hummus
+  name: Roasted Garlic Hummus
+  kcal_100g: 238.4
+  protein_g_100g: 8.3
+  carbs_g_100g: 20.7
+  fat_g_100g: 14.8
+  evidence_unique_domains: 22
+  mass_basis: measured
+micronutrient_coverage:
+  calcium_mg: 98.5
+  folate_ug: 82.5
+  iron_mg: 89.9
+  magnesium_mg: 91.8
+  monounsaturated_fat_g: 89.1
+  niacin_b3_mg: 82.5
+  phosphorus_mg: 82.5
+  polyunsaturated_fat_g: 89.1
+  potassium_mg: 89.9
+  riboflavin_b2_mg: 68.2
+  selenium_ug: 84.8
+  thiamin_b1_mg: 82.5
+  vitamin_a_ug: 61.5
+  vitamin_b6_mg: 82.5
+  vitamin_c_mg: 69.7
+  vitamin_e_mg: 74.9
+  vitamin_k_ug: 82.5
+  zinc_mg: 91.8

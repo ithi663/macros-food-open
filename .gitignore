@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+dist/
+build/
+
+# Node / TypeScript
+node_modules/
+dist-test/
+*.tsbuildinfo
+
+# OS / Editor
+.DS_Store
+._*
+.vscode/
+.idea/
+.env*

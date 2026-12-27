@@ -1,0 +1,178 @@
+schema_version: dish_formula.v1
+id: open_dish:tikka_masala_chicken
+version: 1
+canonical_family: tikka_masala
+variant_label: Chicken Tikka Masala
+names:
+  en: Chicken Tikka Masala
+  hi: चिकन टिक्का मसाला
+cuisines:
+- indian
+- british
+- south_asian
+servings: 4.0
+default_portion:
+  label: 1 serving
+  grams: 320.0
+  basis: fixed_mass
+editable_levers: []
+components:
+- name: main
+  label: Main dish
+  method: simmer_soup
+  moisture_change_pct: -15.0
+  fat_change_pct: -2.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: usda_foundation:2646171
+    label: Chicken thighs, boneless
+    grams: 600.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: meat_poultry
+    retention_code: null
+  - food_id: usda_foundation:2685581
+    label: Crushed tomatoes
+    grams: 420.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170859
+    label: Heavy cream
+    grams: 140.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: dairy
+    retention_code: null
+  - food_id: usda_foundation:2259793
+    label: Plain yogurt (marinade)
+    grams: 100.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: dairy
+    retention_code: null
+  - food_id: usda_sr_legacy:170000
+    label: Yellow onion
+    grams: 160.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:173410
+    label: Butter / ghee
+    grams: 35.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: oils_fats
+    retention_code: null
+  - food_id: usda_sr_legacy:169231
+    label: Fresh ginger
+    grams: 20.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_foundation:1104647
+    label: Garlic
+    grams: 16.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: uk_cofid:13-829
+    label: Garam masala
+    grams: 14.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:171329
+    label: Paprika
+    grams: 8.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:170923
+    label: Ground cumin
+    grams: 6.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:173468
+    label: Table salt
+    grams: 8.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+patches: {}
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: modeled
+  evidence_unique_domains: 813
+  calibration_median_err_pct: null
+  formula_ref: dish:tikka_masala_chicken@v1+gold:v4-20261224
+  source_yaml_path: dishes/tikka_masala_chicken.yaml
+  license_attribution:
+  - UK CoFID OGL-3.0
+  - USDA CC0
+allergen_evidence:
+  contains:
+  - milk
+  unknown_ingredients: []
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 60
+  kcal:
+  - 115.2
+  - 173.8
+  protein_g:
+  - 5.6
+  - 12.1
+  carbs_g:
+  - 5.0
+  - 12.7
+  fat_g:
+  - 5.1
+  - 10.8
+regional_variants: []
+micronutrient_coverage:
+  calcium_mg: 99.0
+  cholesterol_mg: 57.3
+  folate_ug: 24.2
+  iron_mg: 92.4
+  magnesium_mg: 99.0
+  monounsaturated_fat_g: 70.0
+  niacin_b3_mg: 31.6
+  phosphorus_mg: 98.4
+  polyunsaturated_fat_g: 63.5
+  potassium_mg: 99.0
+  riboflavin_b2_mg: 31.6
+  selenium_ug: 25.7
+  thiamin_b1_mg: 31.6
+  trans_fat_g: 50.8
+  vitamin_a_ug: 19.8
+  vitamin_b12_ug: 11.5
+  vitamin_b6_mg: 30.7
+  vitamin_c_mg: 50.4
+  vitamin_d_ug: 15.7
+  vitamin_e_mg: 24.2
+  vitamin_k_ug: 30.7
+  zinc_mg: 99.0

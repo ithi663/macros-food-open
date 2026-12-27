@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python-sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: python3 -m pip install --upgrade pip pytest
+      - name: Run Python SDK tests
+        working-directory: sdks/python
+        run: python3 -m pytest -v tests/
+      - name: Verify zero runtime dependencies
+        run: |
+          python3 - <<'PY'
+          import tomllib, pathlib
+          data = tomllib.loads(pathlib.Path("sdks/python/pyproject.toml").read_text())
+          deps = data["project"].get("dependencies", [])
+          assert deps == [], f"Expected zero dependencies, got {deps}"
+          print("Python SDK zero-dep check passed")
+          PY
+
+  typescript-sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: sdks/typescript/package-lock.json
+      - name: Install, build, typecheck, and test TS SDK
+        working-directory: sdks/typescript
+        run: |
+          npm ci
+          npm run build
+          npm run typecheck
+          npm test
+
+  validate-manifests-and-dishes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validation deps
+        run: python3 -m pip install --upgrade pip pyyaml jsonschema
+      - name: Validate JSON manifests, Smithery YAML, and 30 flagship Open Dishes
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, yaml
+          import jsonschema
+
+          for jp in [
+              "server.json",
+              "glama.json",
+              "mcp/pulsemcp.json",
+              "open_dishes_sample/schema.json",
+              "evals/public_cases.json",
+          ]:
+              json.loads(pathlib.Path(jp).read_text(encoding="utf-8"))
+              print(f"JSON OK: {jp}")
+
+          yaml.safe_load(pathlib.Path("smithery.yaml").read_text(encoding="utf-8"))
+          print("YAML OK: smithery.yaml")
+
+          schema = json.loads(pathlib.Path("open_dishes_sample/schema.json").read_text(encoding="utf-8"))
+          validator = jsonschema.Draft202012Validator(schema)
+          dishes = sorted(pathlib.Path("open_dishes_sample/dishes").glob("*.yaml"))
+          assert 25 <= len(dishes) <= 50, f"Unexpected flagship dish count: {len(dishes)}"
+          forbidden = ("es_bedca", "in_ifct", "br_taco", "fao_wafct")
+          for p in dishes:
+              doc = yaml.safe_load(p.read_text(encoding="utf-8"))
+              validator.validate(doc)
+              assert doc["provenance"]["review_state"] == "reviewed", f"Unreviewed dish: {p.name}"
+              for comp in doc["components"]:
+                  for ing in comp["ingredients"]:
+                      assert not any(f in ing["food_id"].lower() for f in forbidden), f"Forbidden source in {p.name}"
+          print(f"Validated {len(dishes)} flagship Open Dish YAML files against dish_formula.v1 schema")
+          PY
+      - name: Syntax-check public verifier script
+        run: python3 -m py_compile evals/public_verify.py

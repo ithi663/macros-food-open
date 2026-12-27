@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "macros-food"
+version = "0.1.0"
+description = "Zero-dependency Python SDK for macros.food — global food search, meal NLP, barcode lookup, and household portion conversion."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+  { name = "macros.food" },
+]
+keywords = [
+  "nutrition",
+  "food",
+  "macros",
+  "calories",
+  "barcode",
+  "meal-parser",
+  "usda",
+  "mcp",
+  "macros-food",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://macros.food"
+Documentation = "https://macros.food/developers"
+Methodology = "https://macros.food/methodology"
+Changelog = "https://macros.food/changelog"
+Repository = "https://github.com/ithi663/macros-food-open"
+Issues = "https://github.com/ithi663/macros-food-open/issues"
+"OpenAPI Spec" = "https://api.macros.food/openapi.json"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["macros_food*"]
+
+[tool.setuptools.package-data]
+macros_food = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

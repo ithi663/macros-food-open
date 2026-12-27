@@ -1,0 +1,182 @@
+schema_version: dish_formula.v1
+id: open_dish:khachapuri_adjaruli
+version: 1
+canonical_family: khachapuri
+variant_label: Georgian Boat-Shaped Cheese Bread (Adjaruli Khachapuri)
+names:
+  en: Khachapuri (Adjaruli)
+  ka: აჭარული ხაჭაპური
+  ru: Хачапури по-аджарски
+cuisines:
+- georgian
+- caucasian
+servings: 2.0
+default_portion:
+  label: 1 boat
+  grams: 380.0
+  basis: fixed_mass
+editable_levers:
+- key: butter_g
+  label: Extra finishing butter
+  kind: topping_grams
+  scope: serving
+  default_g: 0.0
+  step_g: 10.0
+  max_g: 40.0
+  food_label: Butter
+  food_id: usda_sr_legacy:173410
+components:
+- name: main
+  label: Main dish
+  method: baked
+  moisture_change_pct: -12.0
+  fat_change_pct: 0.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: usda_sr_legacy:169761
+    label: All-purpose wheat flour
+    grams: 260.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: breads_baked
+    retention_code: null
+  - food_id: usda_foundation:746782
+    label: Warm whole milk
+    grams: 150.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: dairy
+    retention_code: null
+  - food_id: usda_sr_legacy:170845
+    label: Sulguni / mozzarella cheese
+    grams: 220.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: dairy
+    retention_code: null
+  - food_id: usda_sr_legacy:173420
+    label: Imeretian / feta cheese
+    grams: 100.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: dairy
+    retention_code: null
+  - food_id: usda_sr_legacy:171287
+    label: Eggs (topped before serving)
+    grams: 100.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: eggs
+    retention_code: null
+  - food_id: usda_sr_legacy:173410
+    label: Butter (melted into cheese)
+    grams: 35.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: oils_fats
+    retention_code: null
+  - food_id: usda_sr_legacy:171413
+    label: Oil for dough
+    grams: 10.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: oils_fats
+    retention_code: null
+  - food_id: usda_sr_legacy:175042
+    label: Baker's yeast
+    grams: 6.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_foundation:746784
+    label: Sugar
+    grams: 5.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:173468
+    label: Salt
+    grams: 4.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+patches: {}
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: modeled
+  evidence_unique_domains: 244
+  calibration_median_err_pct: null
+  formula_ref: dish:khachapuri_adjaruli@v1+gold:v4-20261224
+  source_yaml_path: dishes/khachapuri_adjaruli.yaml
+  license_attribution:
+  - USDA CC0
+allergen_evidence:
+  contains:
+  - eggs
+  - gluten
+  - milk
+  - wheat
+  unknown_ingredients: []
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 60
+  kcal:
+  - 270.0
+  - 407.7
+  protein_g:
+  - 4.3
+  - 10.4
+  carbs_g:
+  - 24.1
+  - 41.8
+  fat_g:
+  - 9.3
+  - 28.0
+regional_variants:
+- canonical_id: open_dish:khachapuri_imeruli
+  variant_label: Georgian Round Cheese-Filled Flatbread (Imeruli Khachapuri)
+  name: Khachapuri (Imeruli)
+  kcal_100g: 313.5
+  protein_g_100g: 14.3
+  carbs_g_100g: 31.2
+  fat_g_100g: 14.3
+  evidence_unique_domains: 244
+  mass_basis: modeled
+micronutrient_coverage:
+  calcium_mg: 100.0
+  cholesterol_mg: 68.0
+  folate_ug: 81.0
+  iron_mg: 83.1
+  magnesium_mg: 98.9
+  monounsaturated_fat_g: 99.0
+  niacin_b3_mg: 97.9
+  phosphorus_mg: 97.9
+  polyunsaturated_fat_g: 99.0
+  potassium_mg: 100.0
+  riboflavin_b2_mg: 97.9
+  selenium_ug: 98.3
+  thiamin_b1_mg: 97.9
+  trans_fat_g: 32.0
+  vitamin_a_ug: 68.0
+  vitamin_b12_ug: 68.7
+  vitamin_b6_mg: 97.9
+  vitamin_c_mg: 0.7
+  vitamin_d_ug: 64.0
+  vitamin_e_mg: 98.3
+  vitamin_k_ug: 81.5
+  zinc_mg: 98.9

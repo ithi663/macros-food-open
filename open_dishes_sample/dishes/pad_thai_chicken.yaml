@@ -1,0 +1,198 @@
+schema_version: dish_formula.v1
+id: open_dish:pad_thai_chicken
+version: 1
+canonical_family: pad_thai
+variant_label: Thai Stir-Fried Chicken Pad Thai
+names:
+  en: Pad Thai (Chicken)
+  th: ผัดไทยไก่
+cuisines:
+- thai
+- southeast_asian
+servings: 4.0
+default_portion:
+  label: 1 plate
+  grams: 340.0
+  basis: fixed_mass
+editable_levers: []
+components:
+- name: main
+  label: Main dish
+  method: stir_fried
+  moisture_change_pct: -10.0
+  fat_change_pct: 0.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: usda_sr_legacy:169742
+    label: Flat rice noodles, dry
+    grams: 250.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: pasta_dry
+    retention_code: null
+  - food_id: usda_sr_legacy:173647
+    label: Soaking water absorbed
+    grams: 260.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_foundation:2646170
+    label: Chicken breast, sliced
+    grams: 320.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: meat_poultry
+    retention_code: null
+  - food_id: usda_sr_legacy:171287
+    label: Whole eggs
+    grams: 100.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: eggs
+    retention_code: null
+  - food_id: usda_sr_legacy:172475
+    label: Firm tofu, diced
+    grams: 100.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:169957
+    label: Bean sprouts
+    grams: 150.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170005
+    label: Scallions
+    grams: 45.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:172430
+    label: Crushed peanuts
+    grams: 45.0
+    state: garnish
+    role: consumed
+    refuse_pct: 0.0
+    food_group: legumes_dry
+    retention_code: null
+  - food_id: usda_sr_legacy:171411
+    label: Cooking oil
+    grams: 35.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: oils_fats
+    retention_code: null
+  - food_id: usda_sr_legacy:174531
+    label: Fish sauce
+    grams: 40.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_sr_legacy:167763
+    label: Tamarind pulp
+    grams: 30.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: fruits
+    retention_code: null
+  - food_id: usda_sr_legacy:168833
+    label: Brown sugar
+    grams: 35.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:168156
+    label: Lime juice
+    grams: 25.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+patches: {}
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: modeled
+  evidence_unique_domains: 904
+  calibration_median_err_pct: null
+  formula_ref: dish:pad_thai_chicken@v1+gold:v4-20261224
+  source_yaml_path: dishes/pad_thai_chicken.yaml
+  license_attribution:
+  - USDA CC0
+allergen_evidence:
+  contains:
+  - eggs
+  - fish
+  - peanuts
+  - soy
+  unknown_ingredients:
+  - Fish sauce
+  - Flat rice noodles, dry
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 60
+  kcal:
+  - 107.7
+  - 170.9
+  protein_g:
+  - 5.3
+  - 10.2
+  carbs_g:
+  - 11.1
+  - 24.7
+  fat_g:
+  - 2.6
+  - 6.3
+regional_variants:
+- canonical_id: open_dish:pad_thai_shrimp
+  variant_label: Thai Stir-Fried Shrimp Pad Thai
+  name: Pad Thai (Shrimp)
+  kcal_100g: 176.8
+  protein_g_100g: 9.0
+  carbs_g_100g: 21.6
+  fat_g_100g: 6.2
+  evidence_unique_domains: 904
+  mass_basis: modeled
+micronutrient_coverage:
+  calcium_mg: 97.6
+  cholesterol_mg: 29.3
+  folate_ug: 57.1
+  iron_mg: 81.9
+  magnesium_mg: 97.6
+  monounsaturated_fat_g: 79.4
+  niacin_b3_mg: 57.1
+  phosphorus_mg: 79.4
+  polyunsaturated_fat_g: 79.4
+  potassium_mg: 79.4
+  riboflavin_b2_mg: 54.7
+  selenium_ug: 57.1
+  thiamin_b1_mg: 54.7
+  trans_fat_g: 31.7
+  vitamin_a_ug: 27.2
+  vitamin_b12_ug: 9.8
+  vitamin_b6_mg: 57.1
+  vitamin_c_mg: 27.2
+  vitamin_d_ug: 7.0
+  vitamin_e_mg: 47.4
+  vitamin_k_ug: 26.8
+  zinc_mg: 100.0

@@ -1,0 +1,119 @@
+schema_version: dish_formula.v1
+id: open_dish:miso_soup
+version: 1
+canonical_family: miso_soup
+variant_label: Japanese Tofu & Seaweed Miso Soup
+names:
+  en: Miso Soup
+  ja: 味噌汁
+  ko: 미소된장국
+cuisines:
+- japanese
+- east_asian
+servings: 4.0
+default_portion:
+  label: 1 bowl
+  grams: 240.0
+  basis: fixed_mass
+editable_levers: []
+components:
+- name: main
+  label: Main dish
+  method: simmer_soup
+  moisture_change_pct: -5.0
+  fat_change_pct: 0.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: usda_sr_legacy:173647
+    label: Water (dashi base)
+    grams: 900.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_sr_legacy:172442
+    label: Miso paste
+    grams: 60.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:172475
+    label: Tofu, cubed
+    grams: 150.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:168457
+    label: Wakame / kelp seaweed
+    grams: 20.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170005
+    label: Scallions
+    grams: 20.0
+    state: garnish
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+patches: {}
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: modeled
+  evidence_unique_domains: 339
+  calibration_median_err_pct: null
+  formula_ref: dish:miso_soup@v1+gold:v4-20261224
+  source_yaml_path: dishes/miso_soup.yaml
+  license_attribution:
+  - USDA CC0
+allergen_evidence:
+  contains:
+  - soy
+  unknown_ingredients:
+  - Miso paste
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 60
+  kcal:
+  - 35.3
+  - 88.0
+  protein_g:
+  - 2.7
+  - 7.3
+  carbs_g:
+  - 3.0
+  - 7.8
+  fat_g:
+  - 1.2
+  - 3.5
+regional_variants: []
+micronutrient_coverage:
+  calcium_mg: 100.0
+  folate_ug: 21.7
+  iron_mg: 21.7
+  magnesium_mg: 100.0
+  monounsaturated_fat_g: 21.7
+  niacin_b3_mg: 21.7
+  phosphorus_mg: 21.7
+  polyunsaturated_fat_g: 21.7
+  potassium_mg: 21.7
+  riboflavin_b2_mg: 21.7
+  selenium_ug: 21.7
+  thiamin_b1_mg: 21.7
+  vitamin_a_ug: 8.7
+  vitamin_b12_ug: 5.2
+  vitamin_b6_mg: 21.7
+  vitamin_c_mg: 16.5
+  vitamin_e_mg: 8.7
+  vitamin_k_ug: 8.7
+  zinc_mg: 100.0

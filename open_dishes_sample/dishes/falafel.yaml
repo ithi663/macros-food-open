@@ -1,0 +1,158 @@
+schema_version: dish_formula.v1
+id: open_dish:falafel
+version: 1
+canonical_family: falafel
+variant_label: Levantine Crispy Chickpea Falafel
+names:
+  en: Falafel
+  ar: فلافل
+  ru: Фалафель
+cuisines:
+- middle_eastern
+- levantine
+servings: 4.0
+default_portion:
+  label: 4 patties
+  grams: 160.0
+  basis: fixed_mass
+editable_levers: []
+components:
+- name: main
+  label: Main dish
+  method: deep_fried
+  moisture_change_pct: -20.0
+  fat_change_pct: null
+  oil_absorption_pct: 11.0
+  cooked_total_g: null
+  ingredients:
+  - food_id: usda_sr_legacy:173799
+    label: Chickpeas
+    grams: 420.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170000
+    label: Onion
+    grams: 80.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170416
+    label: Fresh parsley
+    grams: 40.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: leafy_greens
+    retention_code: null
+  - food_id: usda_sr_legacy:169997
+    label: Fresh cilantro
+    grams: 30.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: leafy_greens
+    retention_code: null
+  - food_id: usda_foundation:1104647
+    label: Garlic
+    grams: 15.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:169761
+    label: Flour (binder)
+    grams: 30.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: breads_baked
+    retention_code: null
+  - food_id: usda_sr_legacy:170923
+    label: Ground cumin
+    grams: 6.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:172804
+    label: Baking powder
+    grams: 4.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:173468
+    label: Table salt
+    grams: 6.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:171025
+    label: Frying oil (deep-fry bath)
+    grams: 500.0
+    state: liquid
+    role: frying_medium
+    refuse_pct: 0.0
+    food_group: oils_fats
+    retention_code: null
+patches: {}
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: modeled
+  evidence_unique_domains: 1263
+  calibration_median_err_pct: null
+  formula_ref: dish:falafel@v1+gold:v4-20261224
+  source_yaml_path: dishes/falafel.yaml
+  license_attribution:
+  - USDA CC0
+allergen_evidence:
+  contains:
+  - gluten
+  - wheat
+  unknown_ingredients: []
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 60
+  kcal:
+  - 129.3
+  - 232.2
+  protein_g:
+  - 4.4
+  - 7.0
+  carbs_g:
+  - 12.8
+  - 21.2
+  fat_g:
+  - 4.7
+  - 15.1
+regional_variants: []
+micronutrient_coverage:
+  calcium_mg: 89.8
+  folate_ug: 88.3
+  iron_mg: 89.8
+  magnesium_mg: 89.8
+  monounsaturated_fat_g: 96.4
+  niacin_b3_mg: 88.3
+  phosphorus_mg: 88.9
+  polyunsaturated_fat_g: 96.4
+  potassium_mg: 89.8
+  riboflavin_b2_mg: 88.3
+  selenium_ug: 92.0
+  thiamin_b1_mg: 88.3
+  vitamin_a_ug: 72.3
+  vitamin_b6_mg: 88.3
+  vitamin_c_mg: 86.2
+  vitamin_e_mg: 96.4
+  vitamin_k_ug: 96.4
+  zinc_mg: 89.8

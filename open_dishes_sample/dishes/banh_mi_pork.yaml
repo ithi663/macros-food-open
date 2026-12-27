@@ -1,0 +1,159 @@
+schema_version: dish_formula.v1
+id: open_dish:banh_mi_pork
+version: 1
+canonical_family: banh_mi
+variant_label: Vietnamese Grilled Pork & Pickled Vegetable Baguette (Bánh Mì)
+names:
+  en: Banh Mi (Vietnamese Pork Sandwich)
+  vi: Bánh mì thịt nướng
+cuisines:
+- vietnamese
+- southeast_asian
+servings: 2.0
+default_portion:
+  label: 1 sandwich
+  grams: 290.0
+  basis: fixed_fraction
+editable_levers: []
+components:
+- name: main
+  label: Main dish
+  method: grilled
+  moisture_change_pct: -8.0
+  fat_change_pct: -3.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: uk_cofid:11-969
+    label: Crusty baguette / ciabatta roll
+    grams: 180.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: breads_baked
+    retention_code: null
+  - food_id: usda_sr_legacy:167845
+    label: Lemongrass grilled pork, raw
+    grams: 220.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: beef_pork
+    retention_code: null
+  - food_id: usda_sr_legacy:170393
+    label: Pickled julienned carrot
+    grams: 60.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_foundation:2346406
+    label: Fresh cucumber strips
+    grams: 60.0
+    state: garnish
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:171009
+    label: Mayonnaise
+    grams: 30.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: oils_fats
+    retention_code: null
+  - food_id: usda_sr_legacy:169997
+    label: Fresh cilantro
+    grams: 15.0
+    state: garnish
+    role: consumed
+    refuse_pct: 0.0
+    food_group: leafy_greens
+    retention_code: null
+  - food_id: usda_sr_legacy:168576
+    label: Sliced jalapeño pepper
+    grams: 12.0
+    state: garnish
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:174277
+    label: Soy sauce / fish sauce marinade
+    grams: 15.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_foundation:746784
+    label: Sugar
+    grams: 8.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+patches: {}
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: modeled
+  evidence_unique_domains: 135
+  calibration_median_err_pct: null
+  formula_ref: dish:banh_mi_pork@v1+gold:v4-20261224
+  source_yaml_path: dishes/banh_mi_pork.yaml
+  license_attribution:
+  - UK CoFID OGL-3.0
+  - USDA CC0
+allergen_evidence:
+  contains:
+  - eggs
+  - gluten
+  - soy
+  - wheat
+  unknown_ingredients:
+  - Crusty baguette / ciabatta roll
+  - Mayonnaise
+  - Soy sauce / fish sauce marinade
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 80
+  kcal:
+  - 131.1
+  - 213.2
+  protein_g:
+  - 3.9
+  - 10.9
+  carbs_g:
+  - 9.3
+  - 21.0
+  fat_g:
+  - 4.9
+  - 12.4
+regional_variants: []
+micronutrient_coverage:
+  calcium_mg: 100.0
+  cholesterol_mg: 41.7
+  folate_ug: 88.7
+  iron_mg: 90.0
+  magnesium_mg: 100.0
+  monounsaturated_fat_g: 88.7
+  niacin_b3_mg: 83.7
+  phosphorus_mg: 98.7
+  polyunsaturated_fat_g: 88.7
+  potassium_mg: 100.0
+  riboflavin_b2_mg: 88.7
+  selenium_ug: 88.7
+  thiamin_b1_mg: 88.7
+  trans_fat_g: 35.0
+  vitamin_a_ug: 56.2
+  vitamin_b12_ug: 41.7
+  vitamin_b6_mg: 88.7
+  vitamin_c_mg: 51.2
+  vitamin_d_ug: 5.0
+  vitamin_e_mg: 49.5
+  vitamin_k_ug: 29.5
+  zinc_mg: 100.0

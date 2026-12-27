@@ -1,0 +1,56 @@
+{
+  "name": "@macros-food/sdk",
+  "version": "0.1.0",
+  "description": "Zero-dependency TypeScript/JavaScript SDK for macros.food — global food search, meal NLP, barcode lookup, and household portion conversion.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "author": "macros.food",
+  "homepage": "https://macros.food",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ithi663/macros-food-open.git",
+    "directory": "sdks/typescript"
+  },
+  "bugs": {
+    "url": "https://github.com/ithi663/macros-food-open/issues"
+  },
+  "keywords": [
+    "nutrition",
+    "food",
+    "macros",
+    "calories",
+    "barcode",
+    "meal-parser",
+    "usda",
+    "mcp",
+    "macros-food",
+    "sdk"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/tests/client.test.js dist-test/tests/diary.test.js",
+    "clean": "rm -rf dist dist-test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.3"
+  }
+}

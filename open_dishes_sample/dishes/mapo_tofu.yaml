@@ -1,0 +1,174 @@
+schema_version: dish_formula.v1
+id: open_dish:mapo_tofu
+version: 1
+canonical_family: mapo_tofu
+variant_label: Sichuan Pork & Tofu Mapo Tofu
+names:
+  en: Mapo Tofu
+  zh: 麻婆豆腐
+  ja: 麻婆豆腐
+cuisines:
+- chinese
+- east_asian
+servings: 4.0
+default_portion:
+  label: 1 serving
+  grams: 240.0
+  basis: fixed_mass
+editable_levers: []
+components:
+- name: main
+  label: Main dish
+  method: stir_fried
+  moisture_change_pct: -14.0
+  fat_change_pct: -4.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: usda_sr_legacy:172475
+    label: Tofu, cubed
+    grams: 450.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:167902
+    label: Ground pork
+    grams: 180.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: beef_pork
+    retention_code: null
+  - food_id: usda_sr_legacy:172884
+    label: Chicken broth
+    grams: 200.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_sr_legacy:171186
+    label: Doubanjiang / chili bean paste
+    grams: 30.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:174277
+    label: Soy sauce
+    grams: 20.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_sr_legacy:171411
+    label: Cooking oil
+    grams: 25.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: oils_fats
+    retention_code: null
+  - food_id: usda_sr_legacy:171016
+    label: Sesame oil
+    grams: 8.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: oils_fats
+    retention_code: null
+  - food_id: usda_sr_legacy:170005
+    label: Scallions
+    grams: 30.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_foundation:1104647
+    label: Garlic
+    grams: 12.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:169231
+    label: Ginger
+    grams: 10.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:169698
+    label: Cornstarch
+    grams: 10.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: breads_baked
+    retention_code: null
+patches: {}
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: modeled
+  evidence_unique_domains: 138
+  calibration_median_err_pct: null
+  formula_ref: dish:mapo_tofu@v1+gold:v4-20261224
+  source_yaml_path: dishes/mapo_tofu.yaml
+  license_attribution:
+  - USDA CC0
+allergen_evidence:
+  contains:
+  - gluten
+  - sesame
+  - soy
+  - wheat
+  unknown_ingredients:
+  - Chicken broth
+  - Doubanjiang / chili bean paste
+  - Soy sauce
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 60
+  kcal:
+  - 124.9
+  - 206.2
+  protein_g:
+  - 7.8
+  - 13.7
+  carbs_g:
+  - 4.3
+  - 11.6
+  fat_g:
+  - 6.1
+  - 13.5
+regional_variants: []
+micronutrient_coverage:
+  calcium_mg: 95.4
+  cholesterol_mg: 39.0
+  folate_ug: 94.4
+  iron_mg: 97.9
+  magnesium_mg: 95.4
+  monounsaturated_fat_g: 95.7
+  niacin_b3_mg: 94.4
+  phosphorus_mg: 95.4
+  polyunsaturated_fat_g: 95.7
+  potassium_mg: 95.4
+  riboflavin_b2_mg: 94.4
+  selenium_ug: 96.6
+  thiamin_b1_mg: 94.4
+  trans_fat_g: 2.6
+  vitamin_a_ug: 45.1
+  vitamin_b12_ug: 18.5
+  vitamin_b6_mg: 94.4
+  vitamin_c_mg: 93.5
+  vitamin_e_mg: 31.1
+  vitamin_k_ug: 31.1
+  zinc_mg: 97.9

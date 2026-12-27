@@ -1,0 +1,283 @@
+{
+  "suite": "macros-food-public-verify",
+  "version": "1.0.0",
+  "description": "22 transparent, reproducible checks verifying live macros.food provenance, open licenses, Wikidata links, cooking physics, fail-closed safety, MCP Streamable HTTP tools, and SSR trust pages.",
+  "cases": [
+    {
+      "id": "health_live",
+      "category": "health",
+      "description": "Live /health reports healthy status and >= 4.5M indexed lexical docs",
+      "kind": "api_get",
+      "path": "/health",
+      "expect_status": 200,
+      "exact_str": { "status": "healthy" },
+      "min_int": { "lexical_docs": 4500000 }
+    },
+    {
+      "id": "search_chicken_breast_us",
+      "category": "search",
+      "description": "Search 'chicken breast' returns plausible high-protein hit with direct permalink",
+      "kind": "api_get",
+      "path": "/v1/search?q=chicken+breast&user_country=US&limit=5",
+      "expect_status": 200,
+      "first_hit_checks": {
+        "min_protein_g": 18.0,
+        "max_kcal": 260.0,
+        "permalink_prefix": "https://macros.food/f/"
+      }
+    },
+    {
+      "id": "lab_de_bls_40_provenance",
+      "category": "provenance",
+      "description": "German BLS 4.0 record exposes official MRI DOI, CC-BY-4.0 license, and Wikidata QID",
+      "kind": "api_get",
+      "path": "/v1/search?q=apfel&country=DE&entity=generic&limit=5",
+      "expect_status": 200,
+      "any_hit_checks": {
+        "source_system_prefix": "de_bls",
+        "source_url_contains": "10.25826/Data20251217-134202-0",
+        "license_contains": "CC-BY-4.0",
+        "permalink_prefix": "https://macros.food/f/"
+      }
+    },
+    {
+      "id": "lab_uk_cofid_provenance",
+      "category": "provenance",
+      "description": "UK CoFID staple exposes OGL-3.0 license and UK source provenance",
+      "kind": "api_get",
+      "path": "/v1/search?q=porridge+oats&country=GB&entity=generic&limit=5",
+      "expect_status": 200,
+      "any_hit_checks": {
+        "source_system_prefix": "uk_cofid",
+        "license_contains": "OGL-3.0"
+      }
+    },
+    {
+      "id": "lab_fr_ciqual_provenance",
+      "category": "provenance",
+      "description": "French ANSES CIQUAL staple exposes Etalab-2.0 license",
+      "kind": "api_get",
+      "path": "/v1/search?q=baguette&country=FR&entity=generic&limit=5",
+      "expect_status": 200,
+      "any_hit_checks": {
+        "source_system_prefix": "fr_ciqual",
+        "license_contains": "Etalab-2.0"
+      }
+    },
+    {
+      "id": "lab_tw_fda_provenance",
+      "category": "provenance",
+      "description": "Taiwan FDA 8543 staple exposes OGDL-Taiwan-1.0 license and data.gov.tw link",
+      "kind": "api_get",
+      "path": "/v1/search?q=%E7%99%BD%E7%B1%B3&country=TW&entity=generic&limit=5",
+      "expect_status": 200,
+      "any_hit_checks": {
+        "source_system_prefix": "tw_fda",
+        "source_url_contains": "data.gov.tw/dataset/8543",
+        "license_contains": "OGDL-Taiwan-1.0"
+      }
+    },
+    {
+      "id": "barcode_nutella_odbl",
+      "category": "barcode",
+      "description": "Nutella EAN-13 (3017620422003) returns Open Food Facts ODbL-1.0 attribution and permalink",
+      "kind": "api_get",
+      "path": "/v1/barcode/3017620422003",
+      "expect_status": 200,
+      "food_checks": {
+        "name_contains_ci": "nutella",
+        "license_contains": "ODbL-1.0",
+        "permalink_prefix": "https://macros.food/f/"
+      }
+    },
+    {
+      "id": "barcode_missing_404",
+      "category": "barcode",
+      "description": "Unknown barcode returns genuine HTTP 404",
+      "kind": "api_get",
+      "path": "/v1/barcode/9999999999999",
+      "expect_status": 404
+    },
+    {
+      "id": "open_dish_borscht_lookup",
+      "category": "open_dish",
+      "description": "Reviewed Open Dish open_dish:borscht_beef returns formula_computed provenance and permalink",
+      "kind": "api_get",
+      "path": "/v1/food/open_dish%3Aborscht_beef",
+      "expect_status": 200,
+      "food_checks": {
+        "source_system_prefix": "open_dish_curated",
+        "derivation": "formula_computed",
+        "review_state": "reviewed",
+        "permalink_prefix": "https://macros.food/f/open_dish"
+      }
+    },
+    {
+      "id": "portion_half_medium_avocado",
+      "category": "portions",
+      "description": "Convert 0.5 medium avocado into calibrated grams and scaled kcal",
+      "kind": "api_post",
+      "path": "/v1/portions/convert",
+      "body": { "query": "avocado", "quantity": 0.5, "unit": "medium", "user_country": "US" },
+      "expect_status": 200,
+      "nested_range": {
+        "converted.grams": [50.0, 120.0],
+        "converted.kcal": [80.0, 220.0]
+      }
+    },
+    {
+      "id": "parse_meal_breakfast",
+      "category": "meal_nlp",
+      "description": "Parse '2 scrambled eggs and 1 slice sourdough toast' into 2 structured items with totals",
+      "kind": "api_post",
+      "path": "/v1/parse-meal",
+      "body": { "text": "2 scrambled eggs and 1 slice sourdough toast", "user_country": "US" },
+      "expect_status": 200,
+      "min_list_len": { "items": 2 },
+      "nested_range": {
+        "totals.kcal": [150.0, 500.0]
+      }
+    },
+    {
+      "id": "recipe_physics_soup",
+      "category": "recipe_physics",
+      "description": "Deterministic cooking-physics engine computes modeled simmered soup with explicit mass_basis",
+      "kind": "api_post",
+      "path": "/v1/recipes/calculate",
+      "body": {
+        "lines": ["400g raw beets", "300g raw carrots", "1200ml water"],
+        "cooking_method": "simmer_soup",
+        "servings": 4,
+        "allow_modeled_yield": true
+      },
+      "expect_status": 200,
+      "exact_str": { "mass_basis": "modeled" },
+      "nested_range": {
+        "per_100g.kcal": [10.0, 60.0]
+      }
+    },
+    {
+      "id": "allergen_exclusion_milk_nuts",
+      "category": "safety",
+      "description": "Allergen exclusion filter excludes milk and tree_nuts/nuts from returned hits",
+      "kind": "api_get",
+      "path": "/v1/search?q=chocolate+spread&exclude_allergens=milk,nuts&limit=5",
+      "expect_status": 200,
+      "all_hits_forbid_allergens": ["milk", "nuts", "tree_nuts"]
+    },
+    {
+      "id": "zero_pending_rights_leaks",
+      "category": "licensing",
+      "description": "Pending-rights national tables (BEDCA, IFCT, TACO, West Africa FCT) have zero live search leaks",
+      "kind": "api_get",
+      "path": "/v1/search?q=rice&limit=20",
+      "expect_status": 200,
+      "forbid_source_prefixes": ["es_bedca", "in_ifct", "br_taco", "fao_wafct"]
+    },
+    {
+      "id": "mcp_initialize_2025_06_18",
+      "category": "mcp",
+      "description": "Keyless Streamable HTTP MCP negotiates protocolVersion 2025-06-18",
+      "kind": "mcp",
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": { "name": "macros-food-public-verify", "version": "1.0.0" }
+      },
+      "expect_mcp_field": { "protocolVersion": "2025-06-18" }
+    },
+    {
+      "id": "mcp_tools_list_8_tools",
+      "category": "mcp",
+      "description": "Keyless MCP exposes all 8 documented public tools",
+      "kind": "mcp",
+      "method": "tools/list",
+      "params": {},
+      "expect_mcp_tools": [
+        "search_food",
+        "parse_meal",
+        "resolve_meal",
+        "lookup_barcode",
+        "convert_portion",
+        "compare_foods",
+        "find_alternatives",
+        "calculate_recipe"
+      ]
+    },
+    {
+      "id": "mcp_search_food_permalink",
+      "category": "mcp",
+      "description": "MCP search_food returns direct https://macros.food/f/... citation permalinks",
+      "kind": "mcp",
+      "method": "tools/call",
+      "params": {
+        "name": "search_food",
+        "arguments": { "query": "salmon raw", "user_country": "US", "limit": 3 }
+      },
+      "expect_mcp_text_contains": ["https://macros.food/f/"]
+    },
+    {
+      "id": "ssr_open_dish_citation_chain",
+      "category": "ssr_seo",
+      "description": "SSR /f/open_dish:borscht_beef is indexable and emits NutritionInformation JSON-LD with license, publisher, and Wikidata Q4551 sameAs",
+      "kind": "web_get",
+      "path": "/f/open_dish:borscht_beef",
+      "expect_status": 200,
+      "html_contains": [
+        "application/ld+json",
+        "NutritionInformation",
+        "https://www.wikidata.org/wiki/Q4551",
+        "https://macros.food/f/open_dish:borscht_beef"
+      ],
+      "html_forbids": ["noindex"]
+    },
+    {
+      "id": "ssr_methodology_page",
+      "category": "ssr_seo",
+      "description": "SSR /methodology returns HTTP 200 with self-canonical tag, Dataset JSON-LD, and BLS 4.0 DOI",
+      "kind": "web_get",
+      "path": "/methodology",
+      "expect_status": 200,
+      "html_contains": [
+        "rel=\"canonical\" href=\"https://macros.food/methodology\"",
+        "\"@type\":\"Dataset\"",
+        "10.25826/Data20251217-134202-0"
+      ]
+    },
+    {
+      "id": "ssr_about_terms_privacy_changelog",
+      "category": "ssr_seo",
+      "description": "SSR /about returns HTTP 200 with AboutPage JSON-LD and link to public companion repo",
+      "kind": "web_get",
+      "path": "/about",
+      "expect_status": 200,
+      "html_contains": [
+        "rel=\"canonical\" href=\"https://macros.food/about\"",
+        "AboutPage",
+        "https://github.com/ithi663/macros-food-open"
+      ]
+    },
+    {
+      "id": "ssr_terms_page",
+      "category": "ssr_seo",
+      "description": "SSR /terms returns HTTP 200 with self-canonical tag and upstream attribution notice",
+      "kind": "web_get",
+      "path": "/terms",
+      "expect_status": 200,
+      "html_contains": [
+        "rel=\"canonical\" href=\"https://macros.food/terms\"",
+        "ODbL-1.0"
+      ]
+    },
+    {
+      "id": "ssr_unknown_path_real_404",
+      "category": "ssr_seo",
+      "description": "Unknown web path returns genuine HTTP 404 with noindex (no soft-404)",
+      "kind": "web_get",
+      "path": "/this-route-does-not-exist-verify-404",
+      "expect_status": 404,
+      "html_contains": ["noindex"]
+    }
+  ]
+}

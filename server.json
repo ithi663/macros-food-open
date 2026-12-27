@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "food.macros/mcp",
+  "title": "macros.food Global Food Search, Recipe Physics & Nutrition MCP",
+  "description": "Free public Streamable HTTP MCP server (8 tools) for 4.95M+ verified foods, typed multilingual meal resolution, meal NLP, barcode lookup, portions, smart swaps, and deterministic recipe calculation — plus optional OAuth 2.1 PKCE private diary MCP (/me/mcp).",
+  "version": "1.2.0",
+  "websiteUrl": "https://macros.food/developers",
+  "repository": {
+    "url": "https://github.com/ithi663/macros-food-open",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.macros.food/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "Optional free API key (1,000 units/day, 60 rpm). Omit for keyless public tier (250 units/day, 30 rpm).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://api.macros.food/me/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional OAuth 2.1 PKCE Bearer access token discovered via RFC 9728 (/.well-known/oauth-protected-resource/me/mcp) for private user diary tools.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

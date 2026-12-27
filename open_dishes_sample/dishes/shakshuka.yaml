@@ -1,0 +1,189 @@
+schema_version: dish_formula.v1
+id: open_dish:shakshuka
+version: 1
+canonical_family: shakshuka
+variant_label: North African & Levantine Tomato Shakshuka
+names:
+  en: Shakshuka
+  fr: Chakchouka
+  ru: Шакшука
+  ar: شكشوكة
+cuisines:
+- middle_eastern
+- north_african
+- mediterranean
+servings: 3.0
+default_portion:
+  label: 1 skillet serving
+  grams: 320.0
+  basis: fixed_mass
+editable_levers:
+- key: feta_g
+  label: Crumbled feta topping
+  kind: topping_grams
+  scope: serving
+  default_g: 0.0
+  step_g: 15.0
+  max_g: 60.0
+  food_label: Feta cheese
+  food_id: usda_sr_legacy:173420
+components:
+- name: main
+  label: Main dish
+  method: simmer_soup
+  moisture_change_pct: -14.0
+  fat_change_pct: 0.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: usda_foundation:2685581
+    label: Crushed tomatoes
+    grams: 550.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:171287
+    label: Whole eggs, poached in sauce
+    grams: 300.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: eggs
+    retention_code: null
+  - food_id: usda_sr_legacy:170108
+    label: Red bell pepper, diced
+    grams: 150.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170000
+    label: Yellow onion, diced
+    grams: 140.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:171413
+    label: Extra virgin olive oil
+    grams: 30.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: oils_fats
+    retention_code: null
+  - food_id: usda_foundation:1104647
+    label: Garlic
+    grams: 12.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170459
+    label: Tomato paste
+    grams: 20.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:171329
+    label: Paprika
+    grams: 6.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:170923
+    label: Ground cumin
+    grams: 5.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:169997
+    label: Fresh cilantro / parsley
+    grams: 12.0
+    state: garnish
+    role: consumed
+    refuse_pct: 0.0
+    food_group: leafy_greens
+    retention_code: null
+  - food_id: usda_sr_legacy:173468
+    label: Table salt
+    grams: 5.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+patches: {}
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: modeled
+  evidence_unique_domains: 948
+  calibration_median_err_pct: null
+  formula_ref: dish:shakshuka@v1+gold:v4-20261224
+  source_yaml_path: dishes/shakshuka.yaml
+  license_attribution:
+  - USDA CC0
+allergen_evidence:
+  contains:
+  - eggs
+  unknown_ingredients: []
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 60
+  kcal:
+  - 97.3
+  - 162.3
+  protein_g:
+  - 4.0
+  - 6.2
+  carbs_g:
+  - 6.3
+  - 12.5
+  fat_g:
+  - 4.7
+  - 11.3
+regional_variants:
+- canonical_id: open_dish:shakshuka_feta
+  variant_label: North African Shakshuka with Crumbled Feta
+  name: Shakshuka (with Feta)
+  kcal_100g: 108.1
+  protein_g_100g: 5.5
+  carbs_g_100g: 7.0
+  fat_g_100g: 6.9
+  evidence_unique_domains: 284
+  mass_basis: modeled
+micronutrient_coverage:
+  calcium_mg: 99.0
+  cholesterol_mg: 24.4
+  folate_ug: 51.5
+  iron_mg: 99.0
+  magnesium_mg: 96.6
+  monounsaturated_fat_g: 53.9
+  niacin_b3_mg: 51.5
+  phosphorus_mg: 96.2
+  polyunsaturated_fat_g: 53.9
+  potassium_mg: 99.0
+  riboflavin_b2_mg: 51.5
+  selenium_ug: 52.8
+  thiamin_b1_mg: 51.5
+  trans_fat_g: 24.4
+  vitamin_a_ug: 40.1
+  vitamin_b12_ug: 24.4
+  vitamin_b6_mg: 51.5
+  vitamin_c_mg: 72.8
+  vitamin_d_ug: 24.4
+  vitamin_e_mg: 53.9
+  vitamin_k_ug: 53.9
+  zinc_mg: 96.6

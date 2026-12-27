@@ -1,0 +1,204 @@
+schema_version: dish_formula.v1
+id: open_dish:pho_bo
+version: 1
+canonical_family: pho
+variant_label: Vietnamese Beef Pho (Phở Bò)
+names:
+  en: Pho (Beef)
+  vi: Phở bò
+  ru: Фо бо
+cuisines:
+- vietnamese
+- southeast_asian
+servings: 4.0
+default_portion:
+  label: 1 bowl
+  grams: 550.0
+  basis: fixed_mass
+editable_levers:
+- key: protein_mode
+  label: Protein
+  kind: choice
+  scope: pot
+  default_option: beef
+  options:
+  - beef
+  - chicken
+components:
+- name: main
+  label: Main dish
+  method: simmer_soup
+  moisture_change_pct: -5.0
+  fat_change_pct: 0.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: usda_sr_legacy:172883
+    label: Beef stock
+    grams: 1400.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_foundation:2727574
+    label: Beef sirloin, thinly sliced
+    grams: 320.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: beef_pork
+    retention_code: null
+  - food_id: usda_sr_legacy:169742
+    label: Flat rice noodles, dry
+    grams: 240.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: pasta_dry
+    retention_code: null
+  - food_id: usda_sr_legacy:170000
+    label: Onion, sliced
+    grams: 100.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:169231
+    label: Fresh ginger
+    grams: 25.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:169957
+    label: Mung bean sprouts
+    grams: 120.0
+    state: garnish
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170005
+    label: Scallions
+    grams: 30.0
+    state: garnish
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:169997
+    label: Fresh cilantro
+    grams: 15.0
+    state: garnish
+    role: consumed
+    refuse_pct: 0.0
+    food_group: leafy_greens
+    retention_code: null
+  - food_id: usda_sr_legacy:174531
+    label: Fish sauce
+    grams: 30.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_foundation:746784
+    label: Sugar
+    grams: 10.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:168156
+    label: Fresh lime juice
+    grams: 20.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+patches:
+  chicken:
+    label: Chicken (Phở Gà)
+    ops:
+    - op: replace
+      label: Chicken breast, raw
+      grams: 320.0
+      state: raw
+      role: consumed
+      target_food_id: usda_foundation:2727574
+      food_id: usda_foundation:2646170
+    - op: replace
+      label: Chicken stock
+      grams: 1400.0
+      state: liquid
+      role: consumed
+      target_food_id: usda_sr_legacy:172883
+      food_id: usda_sr_legacy:172884
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: modeled
+  evidence_unique_domains: 564
+  calibration_median_err_pct: null
+  formula_ref: dish:pho_bo@v1+gold:v4-20261224
+  source_yaml_path: dishes/pho_bo.yaml
+  license_attribution:
+  - USDA CC0
+allergen_evidence:
+  contains:
+  - fish
+  unknown_ingredients:
+  - Beef stock
+  - Fish sauce
+  - Flat rice noodles, dry
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 60
+  kcal:
+  - 68.7
+  - 142.8
+  protein_g:
+  - 2.9
+  - 8.9
+  carbs_g:
+  - 10.2
+  - 18.4
+  fat_g:
+  - 0.9
+  - 3.5
+regional_variants:
+- canonical_id: open_dish:pho_ga
+  variant_label: Vietnamese Chicken Pho (Phở Gà)
+  name: Pho (Chicken)
+  kcal_100g: 91.1
+  protein_g_100g: 5.5
+  carbs_g_100g: 12.2
+  fat_g_100g: 2.1
+  evidence_unique_domains: 564
+  mass_basis: modeled
+micronutrient_coverage:
+  calcium_mg: 100.0
+  cholesterol_mg: 13.9
+  folate_ug: 85.7
+  iron_mg: 100.0
+  magnesium_mg: 100.0
+  monounsaturated_fat_g: 85.7
+  niacin_b3_mg: 85.7
+  phosphorus_mg: 99.6
+  polyunsaturated_fat_g: 85.7
+  potassium_mg: 100.0
+  riboflavin_b2_mg: 85.7
+  selenium_ug: 85.7
+  thiamin_b1_mg: 85.7
+  vitamin_a_ug: 9.3
+  vitamin_b12_ug: 1.3
+  vitamin_b6_mg: 85.7
+  vitamin_c_mg: 14.7
+  vitamin_e_mg: 84.4
+  vitamin_k_ug: 74.0
+  zinc_mg: 100.0

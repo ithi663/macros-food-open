@@ -1,0 +1,135 @@
+schema_version: dish_formula.v1
+id: open_dish:tiramisu
+version: 1
+canonical_family: tiramisu
+variant_label: Italian Mascarpone & Espresso Tiramisu
+names:
+  en: Tiramisu
+  it: Tiramisù
+  ru: Тирамису
+cuisines:
+- italian
+- european
+servings: 8.0
+default_portion:
+  label: 1 slice
+  grams: 135.0
+  basis: fixed_mass
+editable_levers: []
+components:
+- name: main
+  label: Main dish
+  method: raw
+  moisture_change_pct: 0.0
+  fat_change_pct: 0.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: fr_ciqual_2025:19584
+    label: Mascarpone cheese
+    grams: 500.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: dairy
+    retention_code: null
+  - food_id: usda_sr_legacy:174959
+    label: Savoiardi ladyfinger biscuits
+    grams: 220.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: breads_baked
+    retention_code: null
+  - food_id: usda_sr_legacy:171287
+    label: Whole eggs
+    grams: 200.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: eggs
+    retention_code: null
+  - food_id: usda_sr_legacy:171891
+    label: Brewed espresso coffee
+    grams: 200.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_foundation:746784
+    label: Granulated sugar
+    grams: 100.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:169593
+    label: Unsweetened cocoa powder (dusting)
+    grams: 15.0
+    state: garnish
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+patches: {}
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: measured
+  evidence_unique_domains: 2289
+  calibration_median_err_pct: null
+  formula_ref: dish:tiramisu@v1+gold:v4-20261224
+  source_yaml_path: dishes/tiramisu.yaml
+  license_attribution:
+  - FR CIQUAL Etalab-2.0
+  - USDA CC0
+allergen_evidence:
+  contains:
+  - eggs
+  - gluten
+  - milk
+  - wheat
+  unknown_ingredients:
+  - Savoiardi ladyfinger biscuits
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 60
+  kcal:
+  - 273.3
+  - 334.4
+  protein_g:
+  - 4.8
+  - 7.8
+  carbs_g:
+  - 20.1
+  - 43.2
+  fat_g:
+  - 13.0
+  - 21.1
+regional_variants: []
+micronutrient_coverage:
+  caffeine_mg: 17.4
+  calcium_mg: 100.0
+  cholesterol_mg: 74.5
+  folate_ug: 51.4
+  iron_mg: 100.0
+  magnesium_mg: 100.0
+  monounsaturated_fat_g: 75.7
+  niacin_b3_mg: 91.9
+  phosphorus_mg: 91.9
+  polyunsaturated_fat_g: 91.9
+  potassium_mg: 100.0
+  riboflavin_b2_mg: 91.9
+  selenium_ug: 35.2
+  thiamin_b1_mg: 91.9
+  trans_fat_g: 16.2
+  vitamin_a_ug: 74.5
+  vitamin_b12_ug: 34.0
+  vitamin_b6_mg: 91.9
+  vitamin_c_mg: 34.0
+  vitamin_d_ug: 34.0
+  vitamin_e_mg: 91.9
+  vitamin_k_ug: 91.9
+  zinc_mg: 100.0

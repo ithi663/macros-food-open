@@ -1,0 +1,239 @@
+schema_version: dish_formula.v1
+id: open_dish:borscht_beef
+version: 1
+canonical_family: borscht
+variant_label: Eastern European Beef Borscht
+names:
+  en: Borscht (Beef)
+  uk: Борщ з яловичиною
+  ru: Борщ с говядиной
+  pl: Barszcz ukraiński
+cuisines:
+- ukrainian
+- eastern_european
+servings: 6.0
+default_portion:
+  label: 1 bowl
+  grams: 350.0
+  basis: fixed_mass
+editable_levers:
+- key: protein_mode
+  label: Protein
+  kind: choice
+  scope: pot
+  default_option: beef
+  options:
+  - beef
+  - vegetarian_beans
+- key: sour_cream_g
+  label: Sour cream topping
+  kind: topping_grams
+  scope: serving
+  default_g: 0.0
+  step_g: 15.0
+  max_g: 90.0
+  food_label: Sour cream
+  food_id: usda_sr_legacy:173443
+components:
+- name: main
+  label: Main dish
+  method: simmer_soup
+  moisture_change_pct: -12.0
+  fat_change_pct: 0.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: usda_foundation:2685576
+    label: Beets, raw
+    grams: 400.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:169975
+    label: Cabbage, raw
+    grams: 300.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170026
+    label: Potatoes, raw
+    grams: 300.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: potatoes_roots
+    retention_code: null
+  - food_id: usda_sr_legacy:170809
+    label: Beef chuck, raw
+    grams: 400.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: beef_pork
+    retention_code: null
+  - food_id: usda_sr_legacy:170393
+    label: Carrots, raw
+    grams: 120.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170000
+    label: Yellow onion, raw
+    grams: 120.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:170459
+    label: Tomato paste
+    grams: 45.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:171025
+    label: Sunflower oil
+    grams: 25.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: oils_fats
+    retention_code: null
+  - food_id: usda_foundation:1104647
+    label: Garlic, raw
+    grams: 12.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:173469
+    label: Cider vinegar
+    grams: 15.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_sr_legacy:172233
+    label: Fresh dill
+    grams: 10.0
+    state: garnish
+    role: consumed
+    refuse_pct: 0.0
+    food_group: leafy_greens
+    retention_code: null
+  - food_id: usda_sr_legacy:173468
+    label: Table salt
+    grams: 10.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:173647
+    label: Water
+    grams: 1600.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+patches:
+  vegetarian_beans:
+    label: Vegetarian (kidney beans)
+    ops:
+    - op: replace
+      label: Red kidney beans, cooked
+      grams: 280.0
+      state: cooked
+      role: consumed
+      target_food_id: usda_sr_legacy:170809
+      food_id: usda_sr_legacy:175242
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: modeled
+  evidence_unique_domains: 782
+  calibration_median_err_pct: null
+  formula_ref: dish:borscht_beef@v1+gold:v4-20261224
+  source_yaml_path: dishes/borscht_beef.yaml
+  license_attribution:
+  - USDA CC0
+allergen_evidence:
+  contains: []
+  unknown_ingredients: []
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 59
+  kcal:
+  - 50.0
+  - 147.0
+  protein_g:
+  - 1.2
+  - 2.9
+  carbs_g:
+  - 6.9
+  - 11.4
+  fat_g:
+  - 1.2
+  - 10.1
+regional_variants:
+- canonical_id: open_dish:borscht_green
+  variant_label: Eastern European Green Spinach, Potato & Egg Soup (Green Borscht)
+  name: Green Borscht (Spinach & Egg Soup)
+  kcal_100g: 63.5
+  protein_g_100g: 3.5
+  carbs_g_100g: 6.8
+  fat_g_100g: 2.6
+  evidence_unique_domains: 28
+  mass_basis: modeled
+- canonical_id: open_dish:borscht_pork
+  variant_label: Eastern European Pork Borscht
+  name: Borscht (Pork)
+  kcal_100g: 48.9
+  protein_g_100g: 3.4
+  carbs_g_100g: 4.8
+  fat_g_100g: 1.9
+  evidence_unique_domains: 782
+  mass_basis: modeled
+- canonical_id: open_dish:borscht_vegetarian
+  variant_label: Vegetarian Bean Borscht
+  name: Borscht (Vegetarian)
+  kcal_100g: 44.2
+  protein_g_100g: 1.6
+  carbs_g_100g: 7.4
+  fat_g_100g: 1.2
+  evidence_unique_domains: 782
+  mass_basis: modeled
+micronutrient_coverage:
+  calcium_mg: 98.9
+  cholesterol_mg: 11.9
+  folate_ug: 50.5
+  iron_mg: 51.2
+  magnesium_mg: 98.9
+  monounsaturated_fat_g: 39.3
+  niacin_b3_mg: 38.6
+  phosphorus_mg: 50.9
+  polyunsaturated_fat_g: 39.3
+  potassium_mg: 51.2
+  riboflavin_b2_mg: 38.6
+  selenium_ug: 39.4
+  thiamin_b1_mg: 38.6
+  trans_fat_g: 11.9
+  vitamin_a_ug: 26.1
+  vitamin_b12_ug: 11.9
+  vitamin_b6_mg: 38.6
+  vitamin_c_mg: 38.9
+  vitamin_d_ug: 11.9
+  vitamin_e_mg: 39.0
+  vitamin_k_ug: 39.0
+  zinc_mg: 98.9

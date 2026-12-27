@@ -1,0 +1,152 @@
+schema_version: dish_formula.v1
+id: open_dish:feijoada_black_bean
+version: 1
+canonical_family: feijoada
+variant_label: Brazilian Slow-Simmered Black Bean & Pork Stew (Feijoada)
+names:
+  en: Feijoada (Brazilian Black Bean & Pork Stew)
+  pt: Feijoada brasileira
+cuisines:
+- brazilian
+- latin_american
+servings: 6.0
+default_portion:
+  label: 1 bowl
+  grams: 360.0
+  basis: fixed_mass
+editable_levers: []
+components:
+- name: main
+  label: Main dish
+  method: simmer_soup
+  moisture_change_pct: -15.0
+  fat_change_pct: -4.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: usda_sr_legacy:175237
+    label: Black beans, cooked
+    grams: 900.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:167845
+    label: Pork shoulder, cubed, raw
+    grams: 500.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: beef_pork
+    retention_code: null
+  - food_id: usda_sr_legacy:174578
+    label: Smoked pork sausage, sliced
+    grams: 220.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: beef_pork
+    retention_code: null
+  - food_id: usda_sr_legacy:168277
+    label: Bacon, diced
+    grams: 100.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: beef_pork
+    retention_code: null
+  - food_id: usda_sr_legacy:170000
+    label: Yellow onion, diced
+    grams: 160.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_foundation:1104647
+    label: Garlic, minced
+    grams: 20.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_foundation:746771
+    label: Fresh orange juice / zest
+    grams: 80.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: fruits
+    retention_code: null
+  - food_id: usda_sr_legacy:173647
+    label: Bean broth / water
+    grams: 700.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_sr_legacy:173468
+    label: Table salt
+    grams: 7.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+patches: {}
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: modeled
+  evidence_unique_domains: 55
+  calibration_median_err_pct: null
+  formula_ref: dish:feijoada_black_bean@v1+gold:v4-20261224
+  source_yaml_path: dishes/feijoada_black_bean.yaml
+  license_attribution:
+  - USDA CC0
+allergen_evidence:
+  contains: []
+  unknown_ingredients:
+  - Smoked pork sausage, sliced
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 29
+  kcal:
+  - 127.7
+  - 206.8
+  protein_g:
+  - 7.4
+  - 13.1
+  carbs_g:
+  - 9.3
+  - 17.0
+  fat_g:
+  - 6.0
+  - 13.7
+regional_variants: []
+micronutrient_coverage:
+  calcium_mg: 99.3
+  cholesterol_mg: 30.5
+  folate_ug: 69.2
+  iron_mg: 73.2
+  magnesium_mg: 99.3
+  monounsaturated_fat_g: 70.0
+  niacin_b3_mg: 72.9
+  phosphorus_mg: 72.9
+  polyunsaturated_fat_g: 70.0
+  potassium_mg: 73.2
+  riboflavin_b2_mg: 72.9
+  selenium_ug: 71.0
+  thiamin_b1_mg: 72.9
+  trans_fat_g: 11.9
+  vitamin_a_ug: 30.5
+  vitamin_b12_ug: 30.5
+  vitamin_b6_mg: 72.9
+  vitamin_c_mg: 28.3
+  vitamin_d_ug: 11.9
+  vitamin_e_mg: 51.4
+  vitamin_k_ug: 39.4
+  zinc_mg: 99.3

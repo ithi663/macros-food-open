@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Developer Portal & Live Sandbox
+    url: https://macros.food/developers
+    about: Test REST API endpoints, OpenAPI 3.1 schema, and MCP tools directly in your browser.
+  - name: Methodology, National Lab Sources & Licenses
+    url: https://macros.food/methodology
+    about: Inspect our 15 national laboratory composition tables, cooking-physics retention model, and open licenses.
+  - name: Verified Nutrition Changelog
+    url: https://macros.food/changelog
+    about: Track live index updates, new national lab releases, and verified nutrition corrections.

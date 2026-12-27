@@ -1,0 +1,176 @@
+{
+  "name": "macros.food",
+  "slug": "macros-food",
+  "tagline": "Global food search, multilingual meal resolution, barcode lookup, smart swaps, recipe physics, and optional OAuth 2.1 private diary across 4.95M+ verified foods.",
+  "short_description": "Free public Streamable HTTP MCP server (8 tools) for 4.95M+ verified foods, typed multilingual meal resolution, 15 EU/US allergens, 23 lab micronutrients, smart swaps, and cooking-physics recipe calculation, plus optional OAuth 2.1 PKCE private diary MCP (/me/mcp).",
+  "description": "macros.food gives AI agents fast, verifiable nutrition data over public Streamable HTTP MCP (JSON-RPC 2.0, MCP 2025-06-18 / 2025-03-26) with zero account required. Every record carries verifiable provenance (canonical_id, permalink, source_system, source_url, license_attribution, country_code, nutrition_basis, mass_basis, trust_score, quality_tier, anomaly_flags), 15 EU/US allergens, 23 canonical lab micronutrients, semantic smart swaps, and deterministic cooking-physics recipe calculation across 15 national laboratory composition tables (13 countries), 128 chains, and 1,040 reviewed Open Dishes. Works keyless out of the box (250 units/day, 30 rpm) or with a self-serve free API key (1,000 units/day, 60 rpm). Optional private diary syncing is served separately at https://api.macros.food/me/mcp using OAuth 2.1 PKCE (S256) and RFC 9728 Protected Resource Metadata discovery.",
+  "homepage_url": "https://macros.food",
+  "documentation_url": "https://macros.food/developers",
+  "methodology_url": "https://macros.food/methodology",
+  "changelog_url": "https://macros.food/changelog",
+  "source_code_url": "https://github.com/ithi663/macros-food-open",
+  "openapi_url": "https://api.macros.food/openapi.json",
+  "llms_txt_url": "https://macros.food/llms.txt",
+  "well_known_mcp_url": "https://macros.food/.well-known/mcp.json",
+  "server_card_url": "https://macros.food/.well-known/mcp/server-card.json",
+  "license": "MIT",
+  "maintainer": {
+    "github": "ithi663",
+    "website": "https://macros.food"
+  },
+  "pricing": {
+    "model": "free_public_and_personal_diary",
+    "anonymous_daily_units": 250,
+    "anonymous_rpm": 30,
+    "free_api_key_daily_units": 1000,
+    "free_api_key_rpm": 60,
+    "personal_diary": "free_oauth2_pkce"
+  },
+  "mcp": {
+    "server_name": "macros-food-mcp",
+    "version": "1.2.0",
+    "protocol_version": "2025-06-18",
+    "supported_protocol_versions": ["2025-06-18", "2025-03-26"],
+    "transport": "streamable-http",
+    "endpoint": "https://api.macros.food/mcp",
+    "alternate_endpoint": "https://macros.food/mcp",
+    "auth": {
+      "type": "none",
+      "optional_api_key_header": "X-API-Key",
+      "key_issuance_endpoint": "https://api.macros.food/v1/keys"
+    },
+    "protected_diary_mcp": {
+      "endpoint": "https://api.macros.food/me/mcp",
+      "protected_resource_metadata": "https://api.macros.food/.well-known/oauth-protected-resource/me/mcp",
+      "authorization_server_metadata": "https://api.macros.food/.well-known/oauth-authorization-server",
+      "auth": "oauth2_pkce_s256",
+      "scopes": [
+        "diary:append",
+        "diary:read",
+        "diary:edit",
+        "diary:delete",
+        "totals:read",
+        "recipes:read"
+      ],
+      "tools": [
+        "preview_meal",
+        "commit_meal",
+        "list_changes",
+        "amend_meal",
+        "remove_meal",
+        "get_day_totals"
+      ]
+    },
+    "capabilities": {
+      "tools": true,
+      "resources": false,
+      "prompts": false
+    }
+  },
+  "tools": [
+    {
+      "name": "search_food",
+      "description": "Search 4.95M+ verified foods across national lab DBs, global chains, branded barcodes, and curated dishes in 100+ languages with quantified query parsing, allergen/diet/macro filters, trust scores, micronutrients, and portions.",
+      "required_args": ["query"],
+      "optional_args": [
+        "limit",
+        "detail",
+        "entity",
+        "country",
+        "user_country",
+        "clean_only",
+        "include_duplicates",
+        "max_kcal",
+        "min_protein_g",
+        "max_carbs",
+        "max_sugar_g",
+        "exclude_allergens",
+        "diet"
+      ]
+    },
+    {
+      "name": "parse_meal",
+      "description": "Decompose natural-language multi-item meals into structured items with explicit mass_basis, portions, trust scores, alternatives, and totals with unresolved_count and incomplete_nutrients flags.",
+      "required_args": ["text"],
+      "optional_args": ["user_country"]
+    },
+    {
+      "name": "resolve_meal",
+      "description": "Typed multilingual meal and food intent resolver across 8+ language groups returning item/revision, quantity, mass_basis, evidence_references, calibrated match_probability, fail-closed strict allergen verification, and typed state (resolved | needs_clarification | partial) with targeted clarification prompts.",
+      "required_args": ["text"],
+      "optional_args": [
+        "user_country",
+        "language",
+        "exclude_allergens",
+        "strict_allergen_exclusion",
+        "diet",
+        "max_kcal",
+        "min_protein_g",
+        "max_sugar_g",
+        "saved_batches",
+        "clarification_answers"
+      ]
+    },
+    {
+      "name": "lookup_barcode",
+      "description": "Sub-millisecond EAN-8, UPC-A, EAN-13, or GTIN-14 barcode lookup with US leading-zero normalization returning macros, allergens, micronutrients, trust score, and household serving sizes.",
+      "required_args": ["barcode"],
+      "optional_args": []
+    },
+    {
+      "name": "convert_portion",
+      "description": "Convert household, mass, or volume units (e.g. 0.5 medium avocado, 2 slices, 1.5 cups, 150 g) into grams, mass_basis, and scaled macros without silently inventing weights when unlisted.",
+      "required_args": ["unit"],
+      "optional_args": ["canonical_id", "query", "food", "quantity", "qty", "user_country"]
+    },
+    {
+      "name": "compare_foods",
+      "description": "Compare 2 to 5 foods side-by-side on calories, protein, carbs, fat, fiber, sugar, trust score, and household or requested portions.",
+      "required_args": ["queries"],
+      "optional_args": ["user_country"]
+    },
+    {
+      "name": "find_alternatives",
+      "description": "Sub-10ms semantic Smart Swaps ranked by similarity and macro goal (higher_protein, lower_kcal, lower_sugar, lower_fat, lower_carb, balanced) with allergen/diet filters.",
+      "required_args": ["canonical_id"],
+      "optional_args": ["goal", "limit", "detail", "country", "user_country", "entity", "exclude_allergens", "diet", "clean_only"]
+    },
+    {
+      "name": "calculate_recipe",
+      "description": "Deterministic single-Rust cooking physics compiler (USDA/INFOODS yields + USDA Release 6 nutrient retention) accepting structured ingredients, multi-stage components, or free-text lines with honest allergen_evidence.",
+      "required_args": [],
+      "optional_args": ["ingredients", "components", "lines", "serving_toppings", "cooking_method", "servings", "cooked_total_g", "allow_modeled_yield", "user_country"]
+    }
+  ],
+  "sdks": {
+    "python": {
+      "package": "macros-food",
+      "install": "pip install macros-food",
+      "zero_dependencies": true
+    },
+    "typescript": {
+      "package": "@macros-food/sdk",
+      "install": "npm install @macros-food/sdk",
+      "zero_dependencies": true
+    }
+  },
+  "categories": [
+    "Health & Nutrition",
+    "Search & Data",
+    "Lifestyle"
+  ],
+  "tags": [
+    "nutrition",
+    "food-search",
+    "macros",
+    "calories",
+    "barcode",
+    "meal-parser",
+    "recipes",
+    "allergens",
+    "usda",
+    "streamable-http",
+    "oauth2-pkce",
+    "rust"
+  ]
+}

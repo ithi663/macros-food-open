@@ -1,0 +1,191 @@
+schema_version: dish_formula.v1
+id: open_dish:bibimbap
+version: 1
+canonical_family: bibimbap
+variant_label: Korean Mixed Rice Bowl (Bibimbap)
+names:
+  en: Bibimbap
+  ko: 비빔밥
+  ja: ビビンバ
+cuisines:
+- korean
+- east_asian
+servings: 2.0
+default_portion:
+  label: 1 bowl
+  grams: 480.0
+  basis: fixed_mass
+editable_levers: []
+components:
+- name: main
+  label: Main dish
+  method: stir_fried
+  moisture_change_pct: -10.0
+  fat_change_pct: -2.0
+  oil_absorption_pct: null
+  cooked_total_g: null
+  ingredients:
+  - food_id: usda_sr_legacy:168931
+    label: Short-grain white rice, dry
+    grams: 180.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: grains_dry
+    retention_code: null
+  - food_id: usda_sr_legacy:173647
+    label: Water for rice
+    grams: 250.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_foundation:2727574
+    label: Beef sirloin, thinly sliced
+    grams: 150.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: beef_pork
+    retention_code: null
+  - food_id: usda_sr_legacy:171287
+    label: Whole eggs, fried
+    grams: 100.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: eggs
+    retention_code: null
+  - food_id: usda_sr_legacy:168462
+    label: Spinach
+    grams: 100.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: leafy_greens
+    retention_code: null
+  - food_id: usda_sr_legacy:170393
+    label: Carrots, julienned
+    grams: 80.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:169291
+    label: Zucchini, julienned
+    grams: 80.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:169957
+    label: Bean sprouts
+    grams: 80.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:169251
+    label: Mushrooms, sliced
+    grams: 60.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+  - food_id: usda_sr_legacy:171186
+    label: Gochujang chili paste
+    grams: 30.0
+    state: cooked
+    role: consumed
+    refuse_pct: 0.0
+    food_group: spices_condiments
+    retention_code: null
+  - food_id: usda_sr_legacy:174277
+    label: Soy sauce
+    grams: 20.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: liquids_broth
+    retention_code: null
+  - food_id: usda_sr_legacy:171016
+    label: Toasted sesame oil
+    grams: 18.0
+    state: liquid
+    role: consumed
+    refuse_pct: 0.0
+    food_group: oils_fats
+    retention_code: null
+  - food_id: usda_foundation:1104647
+    label: Garlic
+    grams: 8.0
+    state: raw
+    role: consumed
+    refuse_pct: 0.0
+    food_group: vegetables
+    retention_code: null
+patches: {}
+provenance:
+  derivation: formula_computed
+  review_state: reviewed
+  mass_basis: modeled
+  evidence_unique_domains: 327
+  calibration_median_err_pct: null
+  formula_ref: dish:bibimbap@v1+gold:v4-20261224
+  source_yaml_path: dishes/bibimbap.yaml
+  license_attribution:
+  - USDA CC0
+allergen_evidence:
+  contains:
+  - eggs
+  - gluten
+  - sesame
+  - soy
+  - wheat
+  unknown_ingredients:
+  - Gochujang chili paste
+  - Soy sauce
+variance_p25_p75:
+  basis: per_100g
+  sample_count: 60
+  kcal:
+  - 106.1
+  - 187.0
+  protein_g:
+  - 4.1
+  - 7.6
+  carbs_g:
+  - 9.6
+  - 25.3
+  fat_g:
+  - 3.3
+  - 7.4
+regional_variants: []
+micronutrient_coverage:
+  calcium_mg: 97.8
+  cholesterol_mg: 21.6
+  folate_ug: 63.1
+  iron_mg: 76.1
+  magnesium_mg: 97.8
+  monounsaturated_fat_g: 56.9
+  niacin_b3_mg: 63.1
+  phosphorus_mg: 76.1
+  polyunsaturated_fat_g: 62.1
+  potassium_mg: 76.1
+  riboflavin_b2_mg: 63.1
+  selenium_ug: 48.3
+  thiamin_b1_mg: 63.1
+  trans_fat_g: 8.7
+  vitamin_a_ug: 40.7
+  vitamin_b12_ug: 13.8
+  vitamin_b6_mg: 63.1
+  vitamin_c_mg: 37.9
+  vitamin_d_ug: 13.8
+  vitamin_e_mg: 47.4
+  vitamin_k_ug: 42.2
+  zinc_mg: 97.8
