@@ -34,6 +34,7 @@ CookingMethod = Literal[
 ]
 PortionBasis = Literal["fixed_mass", "fixed_fraction"]
 DishFixMode = Literal["fix_canonical", "new_variant"]
+AllergenMode = Literal["strict", "contains_only"]
 
 
 def _opt_float(value: Any) -> float | None:
@@ -454,6 +455,8 @@ class SearchHit(_DictMixin):
     recipe_formula: DishFormulaV1 | None = None
     micronutrient_coverage: dict[str, float] | None = None
     resolved_portion: ResolvedPortion | None = None
+    permalink: str | None = None
+    evidence: dict[str, Any] | None = None
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> SearchHit:
@@ -528,6 +531,8 @@ class SearchHit(_DictMixin):
             resolved_portion=(
                 ResolvedPortion.from_dict(raw_rp) if isinstance(raw_rp, Mapping) else None
             ),
+            permalink=_opt_str(data.get("permalink")),
+            evidence=dict(data["evidence"]) if isinstance(data.get("evidence"), Mapping) else None,
         )
 
 
@@ -589,6 +594,7 @@ class SearchResponse(_DictMixin):
     timings: SearchTimings
     hits: list[SearchHit]
     parsed_query: ParsedSearchQuery | None = None
+    allergen_filter_semantics: dict[str, Any] | None = None
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> SearchResponse:
@@ -601,6 +607,7 @@ class SearchResponse(_DictMixin):
         raw_analysis = data.get("analysis")
         raw_timings = data.get("timings")
         raw_pq = data.get("parsed_query")
+        raw_afs = data.get("allergen_filter_semantics")
         return cls(
             query=str(data.get("query", "")),
             parsed_query=(
@@ -614,6 +621,7 @@ class SearchResponse(_DictMixin):
                 raw_timings if isinstance(raw_timings, Mapping) else {}
             ),
             hits=hits,
+            allergen_filter_semantics=dict(raw_afs) if isinstance(raw_afs, Mapping) else None,
         )
 
 
@@ -863,14 +871,20 @@ class BarcodeResponse(_DictMixin):
     found: bool
     food: SearchHit | None = None
     barcode: str | None = None
+    active_recall_alert: dict[str, Any] | None = None
+    evidence: dict[str, Any] | None = None
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> BarcodeResponse:
         raw_food = data.get("food")
+        raw_alert = data.get("active_recall_alert")
+        raw_ev = data.get("evidence")
         return cls(
             found=bool(data.get("found", False)),
             food=SearchHit.from_dict(raw_food) if isinstance(raw_food, Mapping) else None,
             barcode=_opt_str(data.get("barcode")),
+            active_recall_alert=dict(raw_alert) if isinstance(raw_alert, Mapping) else None,
+            evidence=dict(raw_ev) if isinstance(raw_ev, Mapping) else None,
         )
 
 

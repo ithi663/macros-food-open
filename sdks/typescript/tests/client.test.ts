@@ -477,7 +477,7 @@ describe('MacrosFoodClient', () => {
       dependencies?: Record<string, string>
     }
     assert.equal(pkg.name, '@macros-food/sdk')
-    assert.equal(pkg.version, '0.1.0')
+    assert.equal(pkg.version, '0.2.0')
     assert.equal(pkg.dependencies, undefined)
   })
 
@@ -656,5 +656,103 @@ describe('MacrosFoodClient', () => {
       proposed_variant_label: 'Ukrainian Green Borscht',
       reasons: ['regional_variant'],
     })
+  })
+
+  it('supports strict allergen search, evidence, concepts, watch check, and ban-horizon endpoints', async () => {
+    const { fetch, calls } = createMockFetch((call) => {
+      const u = new URL(call.url)
+      if (u.pathname === '/v1/search') {
+        return makeJsonResponse(200, {
+          query: u.searchParams.get('q') ?? '',
+          rerank_used: false,
+          analysis: {
+            intent_probs: { generic: 1 },
+            top_intent: 'generic',
+            cuisines: [],
+            diets: [],
+            kcal_100g_prior: 200,
+          },
+          timings: { total_ms: 5, nn_ms: 1, tantivy_ms: 2, vector_ms: 1, rerank_ms: 0, cache_hit: false },
+          hits: [],
+          allergen_filter_semantics: { mode: u.searchParams.get('allergen_mode') ?? 'contains_only' },
+        })
+      }
+      if (u.pathname === '/v1/food/usda_sr_legacy%3A169145/evidence') {
+        return makeJsonResponse(200, {
+          canonical_id: 'usda_sr_legacy:169145',
+          absence_semantics: 'not listed in declared ingredients; cross-contact unknown',
+        })
+      }
+      if (u.pathname === '/v1/concepts/e171') {
+        return makeJsonResponse(200, {
+          concept_id: 'mf:c:add:E171',
+          wikidata_qid: 'Q193521',
+          claims: [{ jurisdiction: 'EU', status: 'not_authorized' }],
+        })
+      }
+      if (u.pathname === '/v1/watch/check' && call.method === 'POST') {
+        return makeJsonResponse(200, {
+          checked_count: 1,
+          license_lane_filter: 'commercial_cleared',
+          alert_count: 1,
+          items: [{ key: '3250393483592', recall_status: 'possibly_affected' }],
+        })
+      }
+      if (u.pathname === '/v1/evidence/ban-horizon') {
+        return makeJsonResponse(200, {
+          ban_horizon_summary: { FDA_RED_3_2027: { effective_date: '2027-01-15' } },
+        })
+      }
+      if (u.pathname === '/v1/barcode/3250393483592') {
+        return makeJsonResponse(200, {
+          found: true,
+          barcode: '3250393483592',
+          active_recall_alert: { status: 'possibly_affected', agencies: ['FR_RAPPELCONSO'] },
+        })
+      }
+      return makeJsonResponse(404, { error: 'Not found' })
+    })
+
+    const client = new MacrosFoodClient({ fetch })
+    const searchRes = await client.search('chocolate', {
+      excludeAllergens: ['milk', 'tree_nuts'],
+      allergenMode: 'strict',
+      diet: 'vegan',
+      maxSugarG: 5,
+    })
+    assert.equal((searchRes.allergen_filter_semantics as Record<string, unknown>).mode, 'strict')
+    const searchUrl = new URL(calls[0]!.url)
+    assert.equal(searchUrl.searchParams.get('exclude_allergens'), 'milk,tree_nuts')
+    assert.equal(searchUrl.searchParams.get('allergen_mode'), 'strict')
+
+    const ev = await client.getFoodEvidence('usda_sr_legacy:169145')
+    assert.equal(ev.canonical_id, 'usda_sr_legacy:169145')
+
+    const concept = await client.getConcept('e171')
+    assert.equal(concept.wikidata_qid, 'Q193521')
+
+    const watch = await client.checkWatch({
+      gtins: ['3250393483592'],
+      excludeAllergens: ['milk'],
+      licenseLane: 'commercial_cleared',
+      sinceDate: '2026-12-01',
+    })
+    assert.equal(watch.checked_count, 1)
+    assert.deepEqual(calls[3]!.body, {
+      gtins: ['3250393483592'],
+      exclude_allergens: ['milk'],
+      license_lane: 'commercial_cleared',
+      since_date: '2026-12-01',
+    })
+
+    const ban = await client.getBanHorizon()
+    assert.ok((ban.ban_horizon_summary as Record<string, unknown>).FDA_RED_3_2027)
+
+    const bc = await client.lookupBarcode('3250393483592', { includeEvidence: true })
+    assert.equal(bc.found, true)
+    assert.equal((bc.active_recall_alert as Record<string, unknown>).status, 'possibly_affected')
+    assert.equal(new URL(calls[5]!.url).searchParams.get('include'), 'evidence')
+
+    await assert.rejects(() => client.checkWatch({}), /gtins or canonicalIds/)
   })
 })

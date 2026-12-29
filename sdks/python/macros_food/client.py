@@ -17,6 +17,7 @@ from .errors import (
     RateLimitError,
 )
 from .types import (
+    AllergenMode,
     ApiKeyCreated,
     ApiKeyStatus,
     BarcodeResponse,
@@ -39,7 +40,7 @@ from .types import (
     SuggestResponse,
 )
 
-SDK_VERSION = "0.1.0"
+SDK_VERSION = "0.2.0"
 DEFAULT_BASE_URL = "https://api.macros.food"
 
 
@@ -293,10 +294,20 @@ class MacrosFoodClient:
         include_duplicates: bool | None = None,
         max_kcal: float | None = None,
         min_protein: float | None = None,
+        min_protein_g: float | None = None,
         max_carbs: float | None = None,
+        max_sugar_g: float | None = None,
+        exclude_allergens: str | list[str] | None = None,
+        allergen_mode: AllergenMode | str | None = None,
+        diet: str | None = None,
         rerank: bool | None = None,
     ) -> SearchResponse:
         """Hybrid lexical + semantic + cross-encoder search (`GET /v1/search`)."""
+        excl = (
+            ",".join(str(x).strip() for x in exclude_allergens if str(x).strip())
+            if isinstance(exclude_allergens, list)
+            else exclude_allergens
+        )
         _, data = self._request_json(
             "GET",
             "/v1/search",
@@ -310,7 +321,12 @@ class MacrosFoodClient:
                 "include_duplicates": include_duplicates,
                 "max_kcal": max_kcal,
                 "min_protein": min_protein,
+                "min_protein_g": min_protein_g,
                 "max_carbs": max_carbs,
+                "max_sugar_g": max_sugar_g,
+                "exclude_allergens": excl,
+                "allergen_mode": allergen_mode,
+                "diet": diet,
                 "rerank": rerank,
             },
         )
@@ -337,18 +353,80 @@ class MacrosFoodClient:
         )
         return SuggestResponse.from_dict(data if isinstance(data, Mapping) else {})
 
-    def get_food(self, canonical_id: str) -> SearchHit:
+    def get_food(
+        self,
+        canonical_id: str,
+        *,
+        include_evidence: bool = False,
+    ) -> SearchHit:
         """Exact food lookup by canonical ID (`GET /v1/food/{canonical_id}`)."""
         cid = canonical_id.strip()
         if not cid:
             raise ValueError("canonical_id must not be empty")
         encoded = urllib.parse.quote(cid, safe="")
-        _, data = self._request_json("GET", f"/v1/food/{encoded}")
+        params = {"include": "evidence"} if include_evidence else None
+        _, data = self._request_json("GET", f"/v1/food/{encoded}", params=params)
         return SearchHit.from_dict(data if isinstance(data, Mapping) else {})
 
-    def lookup_barcode(self, barcode: str) -> BarcodeResponse:
+    def get_food_evidence(self, canonical_id: str) -> dict[str, Any]:
+        """Fetch full L1/L2/L3 regulatory, allergen, bioactive, footprint & recall evidence (`GET /v1/food/{canonical_id}/evidence`)."""
+        cid = canonical_id.strip()
+        if not cid:
+            raise ValueError("canonical_id must not be empty")
+        encoded = urllib.parse.quote(cid, safe="")
+        _, data = self._request_json("GET", f"/v1/food/{encoded}/evidence")
+        return dict(data) if isinstance(data, Mapping) else {}
+
+    def get_concept(self, slug_or_id: str) -> dict[str, Any]:
+        """Look up a canonical additive, allergen, or bioactive regulatory concept (`GET /v1/concepts/{slug_or_id}`)."""
+        key = slug_or_id.strip()
+        if not key:
+            raise ValueError("slug_or_id must not be empty")
+        encoded = urllib.parse.quote(key, safe="")
+        _, data = self._request_json("GET", f"/v1/concepts/{encoded}")
+        return dict(data) if isinstance(data, Mapping) else {}
+
+    def check_watch(
+        self,
+        *,
+        gtins: list[str] | None = None,
+        canonical_ids: list[str] | None = None,
+        exclude_allergens: list[str] | None = None,
+        license_lane: str | None = None,
+        since_date: str | None = None,
+    ) -> dict[str, Any]:
+        """Check GTINs and/or canonical IDs against live recalls & allergen change alerts (`POST /v1/watch/check`)."""
+        if not gtins and not canonical_ids:
+            raise ValueError("Provide at least one of gtins or canonical_ids")
+        body: dict[str, Any] = {}
+        if gtins is not None:
+            body["gtins"] = [str(g).strip() for g in gtins if str(g).strip()]
+        if canonical_ids is not None:
+            body["canonical_ids"] = [str(c).strip() for c in canonical_ids if str(c).strip()]
+        if exclude_allergens is not None:
+            body["exclude_allergens"] = [str(a).strip() for a in exclude_allergens if str(a).strip()]
+        if license_lane is not None:
+            body["license_lane"] = license_lane
+        if since_date is not None:
+            body["since_date"] = since_date
+        _, data = self._request_json("POST", "/v1/watch/check", json_body=body)
+        return dict(data) if isinstance(data, Mapping) else {}
+
+    def get_ban_horizon(self) -> dict[str, Any]:
+        """Fetch live regulatory ban-horizon summary & EU sister-SKU counts (`GET /v1/evidence/ban-horizon`)."""
+        _, data = self._request_json("GET", "/v1/evidence/ban-horizon")
+        return dict(data) if isinstance(data, Mapping) else {}
+
+    def lookup_barcode(
+        self,
+        barcode: str,
+        *,
+        include_evidence: bool = False,
+    ) -> BarcodeResponse:
         """Exact EAN-8 / UPC-A / EAN-13 / GTIN-14 lookup (`GET /v1/barcode/{ean}`).
 
+        Automatically includes `active_recall_alert` when matched against live government
+        recall feeds; pass `include_evidence=True` for full additive/bioactive evidence.
         When the server responds with HTTP 404 and `{"found": false, ...}`,
         returns `BarcodeResponse(found=False, barcode=..., food=None)`.
         """
@@ -356,9 +434,11 @@ class MacrosFoodClient:
         if not code:
             raise ValueError("barcode must not be empty")
         encoded = urllib.parse.quote(code, safe="")
+        params = {"include": "evidence"} if include_evidence else None
         status, data = self._request_json(
             "GET",
             f"/v1/barcode/{encoded}",
+            params=params,
             allow_404_body=True,
         )
         if status == 404:

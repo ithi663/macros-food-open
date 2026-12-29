@@ -10,8 +10,8 @@
 
 | Surface | URL | Notes |
 | :--- | :--- | :--- |
-| **Web App** | [https://macros.food](https://macros.food) | Canonical SSR food pages (`/f/{id}`), live recipe lab, and interactive search |
-| **Public MCP (8 Tools, Keyless)** | `POST https://api.macros.food/mcp` | Streamable HTTP JSON-RPC 2.0 (`MCP 2025-06-18` / `2025-03-26`), `250 units/day` keyless, `1,000 units/day` with free `X-API-Key` |
+| **Web App** | [https://macros.food](https://macros.food) | Canonical SSR food (`/f/{id}`) & regulatory substance (`/s/{slug}`) pages, live recipe lab, and interactive search |
+| **Public MCP (10 Tools, Keyless)** | `POST https://api.macros.food/mcp` | Streamable HTTP JSON-RPC 2.0 (`MCP 2025-06-18` / `2025-03-26`), strict allergen safety by default, `250 units/day` keyless, `1,000 units/day` with free `X-API-Key` |
 | **Private Diary MCP (6 Tools, Optional)** | `POST https://api.macros.food/me/mcp` | OAuth 2.1 PKCE (`S256`) + RFC 9728 discovery, isolated per-account RLS |
 | **Developer Portal & OpenAPI 3.1** | [https://macros.food/developers](https://macros.food/developers) | Interactive sandbox + [`openapi.json`](https://api.macros.food/openapi.json) |
 | **Methodology & License Ledger** | [https://macros.food/methodology](https://macros.food/methodology) | Also in [`docs/SOURCES_AND_LICENSES.md`](docs/SOURCES_AND_LICENSES.md) & [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) |
@@ -42,14 +42,16 @@ claude mcp add --transport http macros-food https://api.macros.food/mcp
 See [`mcp/install-snippets.md`](mcp/install-snippets.md) for ChatGPT, Claude Desktop, Windsurf, VS Code, Cursor 1-click deeplinks, optional `X-API-Key` headers, and optional OAuth 2.1 PKCE Private Diary MCP (`/me/mcp`).
 
 ### Exposed Public MCP Tools (`POST https://api.macros.food/mcp`)
-1. `search_food` — Hybrid lexical + semantic + quantified food search across 100+ languages with allergen/diet/macro filters, `permalink`, provenance, and portions.
+1. `search_food` — Hybrid lexical + semantic + quantified food search across 100+ languages with **strict-by-default** allergen exclusion (`allergen_mode="strict"`), diet/macro filters, `permalink`, provenance, and portions.
 2. `parse_meal` — Natural-language multi-item meal decomposition with explicit `mass_basis`, `unresolved_count`, and `incomplete_nutrients` flags.
 3. `resolve_meal` — Typed multilingual meal & intent resolver (`resolved | needs_clarification | partial`) with calibrated `match_probability` and fail-closed allergen enforcement.
-4. `lookup_barcode` — Sub-millisecond EAN-8 / UPC-A / EAN-13 / GTIN-14 lookup preserving US leading zeros and upstream ODbL-1.0 / USDA provenance.
+4. `lookup_barcode` — Sub-millisecond EAN-8 / UPC-A / EAN-13 / GTIN-14 lookup preserving US leading zeros, upstream ODbL-1.0 / USDA provenance, and **live government recall alerts**.
 5. `convert_portion` — Household, mass, and volume unit conversion without silent gram fallbacks when unlisted.
 6. `compare_foods` — Side-by-side macro, micronutrient, trust score, and serving comparison for 2–5 foods.
 7. `find_alternatives` — Semantic Smart Swaps ranked by macro goal (`higher_protein`, `lower_kcal`, `lower_sugar`, `lower_fat`, `lower_carb`, `balanced`).
-8. `calculate_recipe` — Deterministic cooking-physics recipe calculator (USDA/INFOODS yields + USDA Release 6 retention + honest `allergen_evidence`).
+8. `calculate_recipe` — Deterministic cooking-physics recipe calculator (USDA/INFOODS yields + USDA Release 6 retention + measured amino acids & raw-input-mass CO₂e bands + honest `allergen_evidence`).
+9. `get_food_evidence` — Full verifiable L1/L2/L3 evidence chain for any food or barcode: additives & EU-vs-US regulatory citations, hidden-allergen & PAL provenance, 18 amino acids & lab bioactives, AGRIBALYSE 3.2 footprint bands, live government recalls, and gated revision diffs.
+10. `explain_ingredient` — Canonical additive (E/INS/UNII/ChEBI/Wikidata QID), allergen-source, and jurisdiction labeling-exemption lookup citing EUR-Lex Reg. 1333/2008, 21 CFR, and primary EFSA DOIs.
 
 ---
 
@@ -96,13 +98,14 @@ It independently checks national lab provenance & DOIs (USDA, German BLS 4.0, UK
 
 | Path | Description | License |
 | :--- | :--- | :--- |
-| [`sdks/python/`](sdks/python/) | Zero-dependency Python SDK (`macros-food`) + 14 unit tests | MIT |
-| [`sdks/typescript/`](sdks/typescript/) | Zero-dependency TypeScript SDK (`@macros-food/sdk`) + 10 unit tests | MIT |
-| [`server.json`](server.json), [`glama.json`](glama.json), [`smithery.yaml`](smithery.yaml), [`mcp/`](mcp/) | Official MCP Registry, Glama, Smithery, PulseMCP & client install configs | MIT |
-| [`docs/SOURCES_AND_LICENSES.md`](docs/SOURCES_AND_LICENSES.md) | Complete ledger of all 15 permitted national lab tables (13 countries), DOIs, licenses & explicit pending-rights exclusions | MIT |
-| [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) | Cooking-physics equations, USDA Rel. 6 retention, fail-closed allergen rules & evaluation methodology | MIT |
+| [`sdks/python/`](sdks/python/) | Zero-dependency Python SDK (`macros-food` `0.2.0`) + unit tests | MIT |
+| [`sdks/typescript/`](sdks/typescript/) | Zero-dependency TypeScript SDK (`@macros-food/sdk` `0.2.0`) + unit tests | MIT |
+| [`server.json`](server.json), [`glama.json`](glama.json), [`smithery.yaml`](smithery.yaml), [`mcp/`](mcp/) | Official MCP Registry (`1.3.0`), Glama, Smithery, PulseMCP & client install configs | MIT |
+| [`additive_regulatory_atlas_v1/`](additive_regulatory_atlas_v1/) | Zenodo-ready L2 Open Food Additive & Allergen-Source Regulatory Atlas (`243` cleared concepts + `CITATION.cff`, `0` rights leaks) | CC0 / EU-2011-833 |
+| [`docs/SOURCES_AND_LICENSES.md`](docs/SOURCES_AND_LICENSES.md) | Complete ledger of all 15 national lab tables, 13 cleared regulatory/recall/footprint/price sources & explicit blocked/pending-rights exclusions | MIT |
+| [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) | Cooking-physics equations, 3-level Evidence Graph, strict tri-state allergen safety, Two-Lane rights isolation & evaluation methodology | MIT |
 | [`open_dishes_sample/`](open_dishes_sample/) | `dish_formula.v1` JSON Schema + 30 flagship global reference dishes | MIT (schema) / CC-BY-4.0 (dishes) |
-| [`evals/`](evals/) | Public stdlib-only live API/MCP/SSR verifier + 22 transparent test cases | MIT |
+| [`evals/`](evals/) | Public stdlib-only live API/MCP/SSR verifier + 29 transparent test cases | MIT |
 
 ---
 

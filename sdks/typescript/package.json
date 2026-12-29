@@ -1,7 +1,7 @@
 {
   "name": "@macros-food/sdk",
-  "version": "0.1.0",
-  "description": "Zero-dependency TypeScript/JavaScript SDK for macros.food — global food search, meal NLP, barcode lookup, and household portion conversion.",
+  "version": "0.2.0",
+  "description": "Zero-dependency TypeScript/JavaScript SDK for macros.food — global food search, strict allergen safety, regulatory/recall evidence, meal NLP, barcode lookup, and recipe physics.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "macros-food"
-version = "0.1.0"
-description = "Zero-dependency Python SDK for macros.food — global food search, meal NLP, barcode lookup, and household portion conversion."
+version = "0.2.0"
+description = "Zero-dependency Python SDK for macros.food — global food search, strict allergen safety, regulatory/recall evidence, meal NLP, barcode lookup, and recipe physics."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

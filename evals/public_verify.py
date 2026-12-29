@@ -179,6 +179,16 @@ def run_case(case: dict[str, Any], api_url: str, web_url: str, api_key: str | No
         if val != expected_v:
             errors.append(f"{k}={val!r} != {expected_v!r}")
 
+    for k, expected_b in case.get("exact_bool", {}).items():
+        val = get_nested(payload, k)
+        if val is not expected_b:
+            errors.append(f"{k}={val!r} is not {expected_b!r}")
+
+    for k in case.get("has_keys", []):
+        val = get_nested(payload, k)
+        if val is None:
+            errors.append(f"Missing expected key {k!r}")
+
     for k, min_len in case.get("min_list_len", {}).items():
         val = get_nested(payload, k)
         if not isinstance(val, list) or len(val) < min_len:

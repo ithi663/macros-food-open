@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "food.macros/mcp",
   "title": "macros.food — Verified Global Food Search & Nutrition MCP",
-  "description": "Keyless nutrition MCP for 4.95M+ verified foods, barcodes, portions, smart swaps & recipe physics.",
-  "version": "1.2.0",
+  "description": "Keyless MCP for 4.95M+ verified foods, barcodes, allergen safety, recalls, evidence & recipes.",
+  "version": "1.3.0",
   "websiteUrl": "https://macros.food/developers",
   "repository": {
     "url": "https://github.com/ithi663/macros-food-open",

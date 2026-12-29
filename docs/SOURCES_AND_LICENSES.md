@@ -39,14 +39,38 @@ Every single food record served by **macros.food** carries explicit provenance m
 
 ---
 
-## 3. Explicitly Excluded Pending-Rights Tables (`0` Live Records)
+## 2.5 Cleared Regulatory, Government Recall, Environmental & Price Sources (`Lane A` Commercial-Clean)
 
-To maintain strict commercial and open-data license cleanliness, datasets with non-commercial restrictions, unresolved redistribution terms, or unclear copyright status are **hard-excluded** from the production index and verified to `0` hits in release gating:
+All 13 sources below are registered in our fail-closed rights registry (`rights_leaks == 0`) to power `/v1/food/{id}/evidence`, `/v1/concepts/{id}`, SSR `/s/{slug}`, `/v1/barcode/{ean}` recall alerts, and `/v1/evidence/ban-horizon`:
 
-- **Spanish BEDCA (`es_bedca`)** — Excluded pending explicit commercial redistribution clearance.
-- **India ICMR-NIN IFCT 2017 (`in_ifct_2017`)** — Excluded pending explicit redistribution rights.
-- **Brazil NEPA/UNICAMP TACO (`br_taco`)** — Excluded pending explicit redistribution clearance.
-- **FAO/INFOODS West Africa FCT 2019 (`fao_wafct_2019`)** — Excluded (CC-BY-NC-SA non-commercial clause).
+| Category | `source_system` | Authority & Dataset | License | Primary Source |
+| :--- | :--- | :--- | :--- | :--- |
+| **Regulatory Rules** | `eurlex_additives_1333` | European Union — Reg. (EC) No 1333/2008 & amendments (EUR-Lex) | `EU-2011-833` | [eur-lex.europa.eu](https://eur-lex.europa.eu/eli/reg/2008/1333/oj) |
+| **Regulatory Rules** | `fda_21cfr_unii` | US FDA — 21 CFR Title 21 & UNII/GSRS Substance Registry | `Public Domain` | [ecfr.gov Title 21](https://www.ecfr.gov/current/title-21) |
+| **Lab Bioactives** | `usda_special_bioactives` | USDA ARS — Special Bioactives, Amino Acids & Choline | `CC0-1.0` | [fdc.nal.usda.gov](https://fdc.nal.usda.gov/) |
+| **Daily Recalls (GTIN)** | `fr_rappelconso_v2` | République Française — RappelConso V2 (GTIN & lot notices) | `Etalab-2.0` | [data.economie.gouv.fr](https://data.economie.gouv.fr/explore/dataset/rappelconso-v2-gtin-trie/) |
+| **Daily Recalls** | `us_openfda_recalls` | US FDA — openFDA Food Enforcement Reports | `CC0-1.0` | [open.fda.gov](https://open.fda.gov/apis/food/enforcement/) |
+| **Daily Recalls** | `us_fsis_recalls` | USDA FSIS — Food Safety Recall Alerts | `CC0-1.0` | [fsis.usda.gov](https://www.fsis.usda.gov/recalls) |
+| **Daily Recalls** | `uk_fsa_alerts` | UK Food Standards Agency — Food & Allergy Alerts API | `OGL-3.0` | [data.food.gov.uk](https://data.food.gov.uk/food-alerts/id) |
+| **Daily Recalls** | `ca_cfia_recalls` | Canadian Food Inspection Agency — Food Recalls | `OGL-Canada` | [recalls-rappels.canada.ca](https://recalls-rappels.canada.ca/) |
+| **Carbon Footprint** | `fr_agribalyse_32` | ADEME France — AGRIBALYSE 3.2 Lifecycle Database | `Etalab-2.0` | [agribalyse.ademe.fr](https://agribalyse.ademe.fr/) |
+| **Carbon Footprint** | `dk_concito_climate` | CONCITO — The Big Climate Database | `CC-BY-4.0` | [denstoreklimadatabase.dk](https://denstoreklimadatabase.dk/) |
+| **Staple Prices** | `us_bls_prices` | US Bureau of Labor Statistics — Average Retail Food Prices | `CC0-1.0` | [bls.gov/cpi](https://www.bls.gov/cpi/) |
+| **Staple Prices** | `uk_ons_prices` | UK Office for National Statistics — Retail Food Prices (MM23) | `OGL-3.0` | [ons.gov.uk](https://www.ons.gov.uk/) |
+| **Branded (Lane A)** | `ch_openfoodrepo` | EPFL / Swiss Open Food Repo | `CC-BY-4.0` | [foodrepo.org](https://www.foodrepo.org/) |
+
+---
+
+## 3. Explicitly Excluded & Blocked Sources (`0` Live Records / `0` Derived Exports)
+
+To maintain strict commercial and open-data license cleanliness, datasets with non-commercial (`NC`), no-derivatives (`ND`), share-alike (`SA`), proprietary, or unresolved redistribution terms are **hard-blocked** in our fail-closed registry and verified to `0` leaks in CI:
+
+- **EFSA OpenFoodTox 3.0 v7 (`efsa_openfoodtox_v7`, `CC-BY-ND-4.0`)** — **NoDerivatives!** Never transformed or redistributed as a derived database; we cite official EUR-Lex regulations and **link-only DOIs** to EFSA Journal opinions.
+- **FooDB (`CC-BY-NC-4.0`) & Phenol-Explorer (Non-Commercial)** — Excluded due to non-commercial restrictions.
+- **PharmGKB (`CC-BY-SA-4.0`)** — Excluded due to share-alike contamination and YMYL clinical scope.
+- **Monash University FODMAP** — Proprietary IP; never ingested (we report raw analytical fructose/lactose/polyol chemistry strictly from `DE BLS 4.0` and `USDA`).
+- **FAO/WHO JECFA text (`pending`) & EU RASFF (`pending`)** — Held pending explicit commercial redistribution clearance.
+- **Spanish BEDCA (`es_bedca`)**, **India ICMR-NIN IFCT 2017 (`in_ifct_2017`)**, **Brazil TACO (`br_taco`)**, and **FAO/INFOODS West Africa FCT 2019 (`fao_wafct_2019`)** — Excluded pending explicit commercial redistribution rights.
 
 ---
 

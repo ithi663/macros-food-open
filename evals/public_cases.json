@@ -1,7 +1,7 @@
 {
   "suite": "macros-food-public-verify",
-  "version": "1.0.0",
-  "description": "22 transparent, reproducible checks verifying live macros.food provenance, open licenses, Wikidata links, cooking physics, fail-closed safety, MCP Streamable HTTP tools, and SSR trust pages.",
+  "version": "1.1.0",
+  "description": "29 transparent, reproducible checks verifying live macros.food provenance, open licenses, Wikidata links, cooking physics, fail-closed strict allergen safety, regulatory evidence, live recalls, 10 MCP Streamable HTTP tools, and SSR trust/substance pages.",
   "cases": [
     {
       "id": "health_live",
@@ -188,9 +188,9 @@
       "expect_mcp_field": { "protocolVersion": "2025-06-18" }
     },
     {
-      "id": "mcp_tools_list_8_tools",
+      "id": "mcp_tools_list_10_tools",
       "category": "mcp",
-      "description": "Keyless MCP exposes all 8 documented public tools",
+      "description": "Keyless MCP exposes all 10 documented public tools (including get_food_evidence & explain_ingredient)",
       "kind": "mcp",
       "method": "tools/list",
       "params": {},
@@ -202,8 +202,22 @@
         "convert_portion",
         "compare_foods",
         "find_alternatives",
-        "calculate_recipe"
+        "calculate_recipe",
+        "get_food_evidence",
+        "explain_ingredient"
       ]
+    },
+    {
+      "id": "mcp_explain_ingredient_e171",
+      "category": "mcp",
+      "description": "MCP explain_ingredient('E171') returns EUR-Lex Reg. 2022/63 and Wikidata Q193521 citations",
+      "kind": "mcp",
+      "method": "tools/call",
+      "params": {
+        "name": "explain_ingredient",
+        "arguments": { "query": "E171" }
+      },
+      "expect_mcp_text_contains": ["Titanium", "2022/63"]
     },
     {
       "id": "mcp_search_food_permalink",
@@ -278,6 +292,90 @@
       "path": "/this-route-does-not-exist-verify-404",
       "expect_status": 404,
       "html_contains": ["noindex"]
+    },
+    {
+      "id": "evidence_health_sidecars_loaded",
+      "category": "evidence",
+      "description": "Live /health reports FEKB1, FEVL1, and daily FRLD1 evidence sidecars loaded with >= 200 concepts and >= 100k linked foods",
+      "kind": "api_get",
+      "path": "/health",
+      "expect_status": 200,
+      "exact_bool": {
+        "evidence.kb_loaded": true,
+        "evidence.links_loaded": true,
+        "evidence.live_delta_loaded": true
+      },
+      "min_int": {
+        "evidence.kb_concepts": 200,
+        "evidence.links_foods": 100000
+      }
+    },
+    {
+      "id": "evidence_concept_e171_regulatory_diff",
+      "category": "evidence",
+      "description": "GET /v1/concepts/e171 exposes EU ban Reg. 2022/63, Wikidata Q193521, and citations",
+      "kind": "api_get",
+      "path": "/v1/concepts/e171",
+      "expect_status": 200,
+      "exact_str": {
+        "wikidata_qid": "Q193521"
+      },
+      "min_list_len": {
+        "claims": 1
+      }
+    },
+    {
+      "id": "evidence_ssr_substance_e171",
+      "category": "ssr_seo",
+      "description": "SSR /s/e171 returns HTTP 200 with DefinedTerm JSON-LD, Wikidata Q193521, and EUR-Lex 2022/63",
+      "kind": "web_get",
+      "path": "/s/e171",
+      "expect_status": 200,
+      "html_contains": [
+        "DefinedTerm",
+        "Q193521",
+        "eur-lex.europa.eu",
+        "2022/63"
+      ]
+    },
+    {
+      "id": "evidence_ban_horizon_radar",
+      "category": "evidence",
+      "description": "GET /v1/evidence/ban-horizon returns live FDA Red 3 (2027) and EU E171 regulatory horizon telemetry",
+      "kind": "api_get",
+      "path": "/v1/evidence/ban-horizon",
+      "expect_status": 200,
+      "has_keys": [
+        "ban_horizon_summary.FDA_RED_3_2027",
+        "ban_horizon_summary.EU_E171_2022"
+      ]
+    },
+    {
+      "id": "evidence_watch_sentinel_lane_a",
+      "category": "evidence",
+      "description": "POST /v1/watch/check evaluates GTINs against live government recall feeds with commercial_cleared Lane A filter",
+      "kind": "api_post",
+      "path": "/v1/watch/check",
+      "body": { "gtins": ["3250393483592"], "license_lane": "commercial_cleared" },
+      "expect_status": 200,
+      "exact_str": {
+        "license_lane_filter": "commercial_cleared"
+      },
+      "min_int": {
+        "checked_count": 1
+      }
+    },
+    {
+      "id": "strict_allergen_mode_semantics",
+      "category": "safety",
+      "description": "Strict allergen_mode=strict reports explicit allergen_filter_semantics and forbids excluded allergens",
+      "kind": "api_get",
+      "path": "/v1/search?q=chocolate&exclude_allergens=milk&allergen_mode=strict&limit=5",
+      "expect_status": 200,
+      "exact_str": {
+        "allergen_filter_semantics.mode": "strict"
+      },
+      "all_hits_forbid_allergens": ["milk"]
     }
   ]
 }

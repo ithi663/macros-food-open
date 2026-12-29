@@ -1,5 +1,5 @@
 # Smithery configuration for the remote macros.food Streamable HTTP MCP server.
-# Public endpoint: https://api.macros.food/mcp (MCP 2025-06-18 / 2025-03-26, JSON-RPC 2.0, 8 tools, keyless)
+# Public endpoint: https://api.macros.food/mcp (MCP 2025-06-18 / 2025-03-26, JSON-RPC 2.0, 10 tools, keyless)
 # Optional protected private diary endpoint: https://api.macros.food/me/mcp
 #   (OAuth 2.1 PKCE S256 + RFC 9728 discovery at /.well-known/oauth-protected-resource/me/mcp, 6 tools)
 # Copy to repository root if registering via GitHub repo auto-discovery, or submit
@@ -49,24 +49,29 @@ startCommand:
 #   and 1,040 reviewed Open Dishes with 23 lab micronutrients, 15 EU/US allergens,
 #   and direct citation permalinks.
 #
-#   Exposed Public MCP Tools (8 — keyless, no account required):
+#   Exposed Public MCP Tools (10 — keyless, no account required):
 #   - search_food: Hybrid BM25 + semantic + quantified search with country bias,
-#     allergen/diet/macro filters, trust scores, micronutrients, and portions.
+#     strict-by-default allergen exclusion, diet/macro filters, trust scores, and portions.
 #   - parse_meal: Decompose multi-item natural-language meals with explicit
 #     mass_basis, unresolved_count, and incomplete_nutrients honesty flags.
 #   - resolve_meal: Typed multilingual meal & food intent resolver across 8+
 #     language groups returning calibrated match_probability, fail-closed strict
 #     allergen checks, and targeted clarifications (resolved | needs_clarification | partial).
 #   - lookup_barcode: Sub-millisecond EAN-8 / UPC-A / EAN-13 / GTIN-14 lookup
-#     with automatic US leading-zero normalization.
+#     with automatic US leading-zero normalization and live government recall alerts.
 #   - convert_portion: Convert household/mass/volume units (cup, tbsp, slice,
 #     medium avocado, scoop, oz) into grams and scaled macros without silent fallbacks.
 #   - compare_foods: Side-by-side macro, fiber, sugar, sodium, trust score, and
-#     serving comparison for 2 to 5 foods.
+#     serving comparison for 2 to 5 foods (strict allergen mode by default).
 #   - find_alternatives: Sub-millisecond semantic Smart Swaps ranked by macro goal
 #     (higher_protein, lower_kcal, lower_sugar, lower_fat, lower_carb, balanced).
 #   - calculate_recipe: Deterministic single-Rust cooking physics compiler with
-#     USDA/INFOODS moisture/fat yields, USDA Rel. 6 retention, and allergen evidence.
+#     USDA/INFOODS moisture/fat yields, USDA Rel. 6 retention, raw-input-mass CO2e
+#     bands, measured amino acids, and honest allergen evidence.
+#   - get_food_evidence: Full L1/L2/L3 regulatory additive, hidden-allergen,
+#     bioactive, footprint, live government recall, and revision-diff evidence chain.
+#   - explain_ingredient: Look up canonical additives (E/INS/UNII), allergens,
+#     EU-vs-US regulatory diffs, and Wikidata/EUR-Lex/21 CFR citations.
 #
 #   Optional Private Diary MCP (/me/mcp — OAuth 2.1 PKCE + RFC 9728, 6 tools):
 #   - preview_meal, commit_meal, list_changes, amend_meal, remove_meal, get_day_totals

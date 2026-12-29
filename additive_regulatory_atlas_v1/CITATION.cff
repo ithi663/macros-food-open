@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use the macros.food Open Food Additive & Allergen Regulatory Atlas, please cite it as below."
+title: "macros.food Open Food Additive & Allergen Regulatory Atlas (v1.0.0)"
+version: "1.0.0"
+date-released: "2026-12-29"
+license: "CC0-1.0"
+repository-code: "https://macros.food"
+url: "https://macros.food/s/e171"
+type: dataset
+authors:
+  - name: "macros.food Open Nutrition Data Team"
+keywords:
+  - food additives
+  - E-numbers
+  - food allergens
+  - EU Regulation 1333/2008
+  - 21 CFR
+  - FDA UNII
+  - regulatory harmonization
+abstract: >-
+  An open, commercially clean L2 reference dataset cross-mapping food additives
+  (E-numbers, INS codes, FDA UNII, ChEBI, Wikidata QIDs), canonical multi-jurisdiction
+  allergens (EU-14, US-9, JP, KR including buckwheat), hidden allergen sources,
+  labeling exemptions, and dated EU-vs-US regulatory divergences with primary
+  EUR-Lex, eCFR, and link-only EFSA Journal DOI citations.

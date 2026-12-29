@@ -66,9 +66,12 @@ jobs:
               "mcp/pulsemcp.json",
               "open_dishes_sample/schema.json",
               "evals/public_cases.json",
+              "additive_regulatory_atlas_v1/atlas.json",
           ]:
               json.loads(pathlib.Path(jp).read_text(encoding="utf-8"))
               print(f"JSON OK: {jp}")
+          srv = json.loads(pathlib.Path("server.json").read_text(encoding="utf-8"))
+          assert len(srv["description"]) <= 100, f"server.json description > 100 chars: {len(srv['description'])}"
 
           yaml.safe_load(pathlib.Path("smithery.yaml").read_text(encoding="utf-8"))
           print("YAML OK: smithery.yaml")

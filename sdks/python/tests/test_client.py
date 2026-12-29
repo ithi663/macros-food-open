@@ -227,7 +227,7 @@ def mock_server():
                     },
                     extra_headers,
                 )
-            elif method == "GET" and parsed.path.startswith("/v1/food/"):
+            elif method == "GET" and parsed.path.startswith("/v1/food/") and not parsed.path.endswith("/evidence"):
                 cid = urllib.parse.unquote(parsed.path[len("/v1/food/") :])
                 if cid == "missing:404":
                     self._send_json(404, {"error": "Food not found"}, extra_headers)
@@ -481,6 +481,52 @@ def mock_server():
                         "submission_id": "sub_20261224_abc123",
                         "mode": (body or {}).get("mode", "fix_canonical"),
                         "queued_at_utc": "2026-12-24T19:30:00Z",
+                    },
+                    extra_headers,
+                )
+            elif method == "GET" and parsed.path.startswith("/v1/food/") and parsed.path.endswith("/evidence"):
+                cid = urllib.parse.unquote(parsed.path[len("/v1/food/") : -len("/evidence")])
+                self._send_json(
+                    200,
+                    {
+                        "canonical_id": cid,
+                        "absence_semantics": "not listed in declared ingredients; cross-contact unknown",
+                        "concepts": [{"concept_id": "mf:c:add:E171", "name": "Titanium Dioxide"}],
+                        "recalls": {"status": "no_matching_notice_found", "notices": []},
+                    },
+                    extra_headers,
+                )
+            elif method == "GET" and parsed.path.startswith("/v1/concepts/"):
+                key = urllib.parse.unquote(parsed.path[len("/v1/concepts/") :])
+                self._send_json(
+                    200,
+                    {
+                        "concept_id": "mf:c:add:E171",
+                        "slug": key,
+                        "name": "Titanium Dioxide",
+                        "wikidata_qid": "Q193521",
+                        "claims": [{"jurisdiction": "EU", "status": "not_authorized"}],
+                    },
+                    extra_headers,
+                )
+            elif method == "POST" and parsed.path == "/v1/watch/check":
+                self._send_json(
+                    200,
+                    {
+                        "checked_count": len((body or {}).get("gtins") or []) + len((body or {}).get("canonical_ids") or []),
+                        "license_lane_filter": (body or {}).get("license_lane") or "all",
+                        "alert_count": 1,
+                        "items": [{"key": "3250393483592", "recall_status": "possibly_affected"}],
+                    },
+                    extra_headers,
+                )
+            elif method == "GET" and parsed.path == "/v1/evidence/ban-horizon":
+                self._send_json(
+                    200,
+                    {
+                        "ban_horizon_summary": {
+                            "FDA_RED_3_2027": {"effective_date": "2027-01-15", "affected_us_skus": 434}
+                        }
                     },
                     extra_headers,
                 )
@@ -785,7 +831,7 @@ def test_zero_runtime_dependencies_in_pyproject():
     pyproject = Path(__file__).resolve().parent.parent / "pyproject.toml"
     data = tomllib.loads(pyproject.read_text(encoding="utf-8"))
     assert data["project"]["name"] == "macros-food"
-    assert data["project"]["version"] == "0.1.0"
+    assert data["project"]["version"] == "0.2.0"
     assert data["project"]["dependencies"] == []
 
 
@@ -1012,3 +1058,50 @@ def test_dish_fields_on_search_hit_portion_meal_and_suggest_fix(mock_server):
     assert fix_res.submission_id == "sub_20261224_abc123"
     assert state.requests[-1].path == "/v1/dishes/suggest-fix"
     assert state.requests[-1].body["canonical_id"] == "open_dish:borscht_beef"
+
+
+def test_evidence_strict_allergen_concepts_watch_and_ban_horizon(mock_server) -> None:
+    base_url, state = mock_server
+    with MacrosFoodClient(base_url=base_url) as client:
+        strict_res = client.search(
+            "chocolate",
+            exclude_allergens=["milk", "tree_nuts"],
+            allergen_mode="strict",
+            diet="vegan",
+            max_sugar_g=5.0,
+        )
+        assert isinstance(strict_res, SearchResponse)
+        last_q = state.requests[-1].query
+        assert last_q["exclude_allergens"] == ["milk,tree_nuts"]
+        assert last_q["allergen_mode"] == ["strict"]
+        assert last_q["diet"] == ["vegan"]
+        assert last_q["max_sugar_g"] == ["5.0"]
+
+        ev = client.get_food_evidence("usda_sr_legacy:169145")
+        assert ev["canonical_id"] == "usda_sr_legacy:169145"
+        assert "cross-contact unknown" in ev["absence_semantics"]
+
+        concept = client.get_concept("e171")
+        assert concept["wikidata_qid"] == "Q193521"
+
+        watch = client.check_watch(
+            gtins=["3250393483592"],
+            exclude_allergens=["milk"],
+            license_lane="commercial_cleared",
+            since_date="2026-12-01",
+        )
+        assert watch["checked_count"] == 1
+        assert watch["license_lane_filter"] == "commercial_cleared"
+        assert state.requests[-1].body["license_lane"] == "commercial_cleared"
+        assert state.requests[-1].body["exclude_allergens"] == ["milk"]
+        assert state.requests[-1].body["since_date"] == "2026-12-01"
+
+        ban = client.get_ban_horizon()
+        assert ban["ban_horizon_summary"]["FDA_RED_3_2027"]["effective_date"] == "2027-01-15"
+
+        bc = client.lookup_barcode("3017620422003", include_evidence=True)
+        assert bc.found is True
+        assert state.requests[-1].query["include"] == ["evidence"]
+
+        with pytest.raises(ValueError):
+            client.check_watch()

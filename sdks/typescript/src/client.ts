@@ -8,12 +8,15 @@ import {
 import type {
   ApiKeyCreatedResponse,
   ApiKeyStatusResponse,
+  BarcodeLookupOptions,
   BarcodeResponse,
   CalculateRecipeOptions,
   CalculateRecipeResponse,
+  CheckWatchOptions,
   ConvertPortionOptions,
   CreateApiKeyOptions,
   FetchLike,
+  GetFoodOptions,
   HealthResponse,
   MacrosFoodClientOptions,
   MealParseResponse,
@@ -30,7 +33,7 @@ import type {
   SuggestResponse,
 } from './types.js'
 
-export const SDK_VERSION = '0.1.0'
+export const SDK_VERSION = '0.2.0'
 export const DEFAULT_BASE_URL = 'https://api.macros.food'
 const DEFAULT_TIMEOUT_MS = 15_000
 
@@ -287,6 +290,9 @@ export class MacrosFoodClient {
 
   /** Hybrid lexical + semantic + cross-encoder search (`GET /v1/search`). */
   async search(query: string, options: SearchOptions = {}): Promise<SearchResponse> {
+    const excludeAllergens = Array.isArray(options.excludeAllergens)
+      ? options.excludeAllergens.map((x) => x.trim()).filter(Boolean).join(',')
+      : options.excludeAllergens
     const { data } = await this.requestJson<SearchResponse>('GET', '/v1/search', {
       params: {
         q: query,
@@ -298,7 +304,12 @@ export class MacrosFoodClient {
         include_duplicates: options.includeDuplicates,
         max_kcal: options.maxKcal,
         min_protein: options.minProtein,
+        min_protein_g: options.minProteinG,
         max_carbs: options.maxCarbs,
+        max_sugar_g: options.maxSugarG,
+        exclude_allergens: excludeAllergens,
+        allergen_mode: options.allergenMode,
+        diet: options.diet,
         rerank: options.rerank,
       },
       requestOptions: options,
@@ -321,7 +332,7 @@ export class MacrosFoodClient {
   }
 
   /** Exact food lookup by canonical ID (`GET /v1/food/{canonical_id}`). */
-  async getFood(canonicalId: string, options: RequestOptions = {}): Promise<SearchHit> {
+  async getFood(canonicalId: string, options: GetFoodOptions = {}): Promise<SearchHit> {
     const cid = canonicalId.trim()
     if (!cid) {
       throw new Error('canonicalId must not be empty')
@@ -329,6 +340,73 @@ export class MacrosFoodClient {
     const { data } = await this.requestJson<SearchHit>(
       'GET',
       `/v1/food/${encodeURIComponent(cid)}`,
+      {
+        params: options.includeEvidence ? { include: 'evidence' } : undefined,
+        requestOptions: options,
+      },
+    )
+    return data
+  }
+
+  /** Fetch full regulatory, allergen, bioactive, footprint & recall evidence (`GET /v1/food/{canonical_id}/evidence`). */
+  async getFoodEvidence(
+    canonicalId: string,
+    options: RequestOptions = {},
+  ): Promise<Record<string, unknown>> {
+    const cid = canonicalId.trim()
+    if (!cid) {
+      throw new Error('canonicalId must not be empty')
+    }
+    const { data } = await this.requestJson<Record<string, unknown>>(
+      'GET',
+      `/v1/food/${encodeURIComponent(cid)}/evidence`,
+      { requestOptions: options },
+    )
+    return data
+  }
+
+  /** Look up a canonical additive, allergen, or bioactive concept (`GET /v1/concepts/{slug_or_id}`). */
+  async getConcept(
+    slugOrId: string,
+    options: RequestOptions = {},
+  ): Promise<Record<string, unknown>> {
+    const key = slugOrId.trim()
+    if (!key) {
+      throw new Error('slugOrId must not be empty')
+    }
+    const { data } = await this.requestJson<Record<string, unknown>>(
+      'GET',
+      `/v1/concepts/${encodeURIComponent(key)}`,
+      { requestOptions: options },
+    )
+    return data
+  }
+
+  /** Check GTINs and/or canonical IDs against live government recalls & allergen changes (`POST /v1/watch/check`). */
+  async checkWatch(options: CheckWatchOptions): Promise<Record<string, unknown>> {
+    const hasGtins = Array.isArray(options.gtins) && options.gtins.length > 0
+    const hasCids = Array.isArray(options.canonicalIds) && options.canonicalIds.length > 0
+    if (!hasGtins && !hasCids) {
+      throw new Error('Provide at least one of gtins or canonicalIds')
+    }
+    const body: Record<string, unknown> = {}
+    if (options.gtins !== undefined) body.gtins = options.gtins
+    if (options.canonicalIds !== undefined) body.canonical_ids = options.canonicalIds
+    if (options.excludeAllergens !== undefined) body.exclude_allergens = options.excludeAllergens
+    if (options.licenseLane !== undefined) body.license_lane = options.licenseLane
+    if (options.sinceDate !== undefined) body.since_date = options.sinceDate
+    const { data } = await this.requestJson<Record<string, unknown>>('POST', '/v1/watch/check', {
+      body,
+      requestOptions: options,
+    })
+    return data
+  }
+
+  /** Fetch live regulatory ban-horizon summary (`GET /v1/evidence/ban-horizon`). */
+  async getBanHorizon(options: RequestOptions = {}): Promise<Record<string, unknown>> {
+    const { data } = await this.requestJson<Record<string, unknown>>(
+      'GET',
+      '/v1/evidence/ban-horizon',
       { requestOptions: options },
     )
     return data
@@ -336,9 +414,13 @@ export class MacrosFoodClient {
 
   /**
    * Exact EAN-8 / UPC-A / EAN-13 / GTIN-14 lookup (`GET /v1/barcode/{ean}`).
+   * Automatically includes `active_recall_alert` when matched against live government recalls.
    * Returns `{ found: false, barcode }` when the server responds with HTTP 404 and `found: false`.
    */
-  async lookupBarcode(barcode: string, options: RequestOptions = {}): Promise<BarcodeResponse> {
+  async lookupBarcode(
+    barcode: string,
+    options: BarcodeLookupOptions = {},
+  ): Promise<BarcodeResponse> {
     const code = barcode.trim()
     if (!code) {
       throw new Error('barcode must not be empty')
@@ -346,7 +428,11 @@ export class MacrosFoodClient {
     const { status, data } = await this.requestJson<BarcodeResponse>(
       'GET',
       `/v1/barcode/${encodeURIComponent(code)}`,
-      { allow404Body: true, requestOptions: options },
+      {
+        params: options.includeEvidence ? { include: 'evidence' } : undefined,
+        allow404Body: true,
+        requestOptions: options,
+      },
     )
     if (status === 404 && (!isRecord(data) || data.found !== false)) {
       throw new NotFoundError(`Barcode ${code} not found`, { statusCode: 404, body: data })

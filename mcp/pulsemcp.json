@@ -2,7 +2,7 @@
   "name": "macros.food",
   "slug": "macros-food",
   "tagline": "Global food search, multilingual meal resolution, barcode lookup, smart swaps, recipe physics, and optional OAuth 2.1 private diary across 4.95M+ verified foods.",
-  "short_description": "Free public Streamable HTTP MCP server (8 tools) for 4.95M+ verified foods, typed multilingual meal resolution, 15 EU/US allergens, 23 lab micronutrients, smart swaps, and cooking-physics recipe calculation, plus optional OAuth 2.1 PKCE private diary MCP (/me/mcp).",
+  "short_description": "Free public Streamable HTTP MCP server (10 tools) for 4.95M+ verified foods, strict allergen safety, live government recalls, regulatory additive evidence, 23 lab micronutrients, smart swaps, and cooking-physics recipes, plus optional OAuth 2.1 PKCE private diary MCP (/me/mcp).",
   "description": "macros.food gives AI agents fast, verifiable nutrition data over public Streamable HTTP MCP (JSON-RPC 2.0, MCP 2025-06-18 / 2025-03-26) with zero account required. Every record carries verifiable provenance (canonical_id, permalink, source_system, source_url, license_attribution, country_code, nutrition_basis, mass_basis, trust_score, quality_tier, anomaly_flags), 15 EU/US allergens, 23 canonical lab micronutrients, semantic smart swaps, and deterministic cooking-physics recipe calculation across 15 national laboratory composition tables (13 countries), 128 chains, and 1,040 reviewed Open Dishes. Works keyless out of the box (250 units/day, 30 rpm) or with a self-serve free API key (1,000 units/day, 60 rpm). Optional private diary syncing is served separately at https://api.macros.food/me/mcp using OAuth 2.1 PKCE (S256) and RFC 9728 Protected Resource Metadata discovery.",
   "homepage_url": "https://macros.food",
   "documentation_url": "https://macros.food/developers",
@@ -28,7 +28,7 @@
   },
   "mcp": {
     "server_name": "macros-food-mcp",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "protocol_version": "2025-06-18",
     "supported_protocol_versions": ["2025-06-18", "2025-03-26"],
     "transport": "streamable-http",
@@ -85,6 +85,7 @@
         "max_carbs",
         "max_sugar_g",
         "exclude_allergens",
+        "allergen_mode",
         "diet"
       ]
     },
@@ -137,9 +138,21 @@
     },
     {
       "name": "calculate_recipe",
-      "description": "Deterministic single-Rust cooking physics compiler (USDA/INFOODS yields + USDA Release 6 nutrient retention) accepting structured ingredients, multi-stage components, or free-text lines with honest allergen_evidence.",
+      "description": "Deterministic single-Rust cooking physics compiler (USDA/INFOODS yields + USDA Release 6 nutrient retention + raw-input-mass CO2e & amino acid propagation) accepting structured ingredients, multi-stage components, or free-text lines with honest allergen_evidence.",
       "required_args": [],
       "optional_args": ["ingredients", "components", "lines", "serving_toppings", "cooking_method", "servings", "cooked_total_g", "allow_modeled_yield", "user_country"]
+    },
+    {
+      "name": "get_food_evidence",
+      "description": "Return the verifiable L1/L2/L3 evidence chain for any canonical_id or barcode: linked additives & EU-vs-US regulatory rules (EUR-Lex / 21 CFR), hidden-allergen & PAL provenance, 18 amino acids & lab bioactives, AGRIBALYSE 3.2 footprint bands, live government recalls (FR RappelConso, US FDA, UK FSA, CA CFIA), and gated revision diffs.",
+      "required_args": [],
+      "optional_args": ["canonical_id", "barcode"]
+    },
+    {
+      "name": "explain_ingredient",
+      "description": "Look up a canonical food additive (E-number, INS, UNII, ChEBI, Wikidata QID), allergen source, or jurisdiction labeling exemption with neutral regulatory citations (EUR-Lex Reg. 1333/2008, 21 CFR, link-only EFSA DOIs) and effective dates.",
+      "required_args": ["query"],
+      "optional_args": ["jurisdiction"]
     }
   ],
   "sdks": {

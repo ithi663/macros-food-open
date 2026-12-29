@@ -12,6 +12,7 @@ from .errors import (
 )
 from .types import (
     AllergenEvidence,
+    AllergenMode,
     ApiKeyCreated,
     ApiKeyStatus,
     BarcodeResponse,
@@ -90,6 +91,7 @@ __all__ = [
     "CookingMethod",
     "PortionBasis",
     "DishFixMode",
+    "AllergenMode",
     "AllergenEvidence",
     "DishVariance",
     "RegionalVariantSummary",

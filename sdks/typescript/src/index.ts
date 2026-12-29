@@ -19,11 +19,14 @@ export {
 export type { MacrosFoodErrorOptions, RateLimitErrorOptions } from './errors.js'
 export type {
   AllergenEvidence,
+  AllergenMode,
   ApiKeyCreatedResponse,
   ApiKeyStatusResponse,
+  BarcodeLookupOptions,
   BarcodeResponse,
   CalculateRecipeOptions,
   CalculateRecipeResponse,
+  CheckWatchOptions,
   ConvertPortionOptions,
   CookingMethod,
   CreateApiKeyOptions,
@@ -41,6 +44,7 @@ export type {
   DishVariance,
   EntityType,
   FetchLike,
+  GetFoodOptions,
   HealthResponse,
   HealthStats,
   IngredientRole,

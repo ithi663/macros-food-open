@@ -36,6 +36,8 @@ export type PortionBasis = 'fixed_mass' | 'fixed_fraction'
 
 export type DishFixMode = 'fix_canonical' | 'new_variant'
 
+export type AllergenMode = 'strict' | 'contains_only'
+
 export type FetchLike = (input: string | URL, init?: RequestInit) => Promise<Response>
 
 export interface MacrosFoodClientOptions {
@@ -268,6 +270,8 @@ export interface SearchHit {
   recipe_formula?: DishFormulaV1 | null
   micronutrient_coverage?: Record<string, number> | null
   resolved_portion?: ResolvedPortion | null
+  permalink?: string | null
+  evidence?: Record<string, unknown> | null
 }
 
 export interface QueryAnalysis {
@@ -298,7 +302,12 @@ export interface SearchOptions extends RequestOptions {
   includeDuplicates?: boolean
   maxKcal?: number
   minProtein?: number
+  minProteinG?: number
   maxCarbs?: number
+  maxSugarG?: number
+  excludeAllergens?: string | string[]
+  allergenMode?: AllergenMode
+  diet?: string
   rerank?: boolean
 }
 
@@ -309,6 +318,23 @@ export interface SearchResponse {
   analysis: QueryAnalysis
   timings: SearchTimings
   hits: SearchHit[]
+  allergen_filter_semantics?: Record<string, unknown> | null
+}
+
+export interface GetFoodOptions extends RequestOptions {
+  includeEvidence?: boolean
+}
+
+export interface BarcodeLookupOptions extends RequestOptions {
+  includeEvidence?: boolean
+}
+
+export interface CheckWatchOptions extends RequestOptions {
+  gtins?: string[]
+  canonicalIds?: string[]
+  excludeAllergens?: string[]
+  licenseLane?: 'commercial_cleared' | 'all' | (string & {})
+  sinceDate?: string
 }
 
 export interface SuggestItem {
@@ -413,6 +439,8 @@ export interface BarcodeResponse {
   found: boolean
   food?: SearchHit
   barcode?: string | null
+  active_recall_alert?: Record<string, unknown> | null
+  evidence?: Record<string, unknown> | null
 }
 
 export interface ConvertPortionOptions extends RequestOptions {

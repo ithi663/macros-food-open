@@ -51,13 +51,18 @@ Inspect 30 complete flagship reference formulas in [`open_dishes_sample/dishes/`
 
 ---
 
-## 3. Fail-Closed Allergen & Incomplete-Panel Diet Safety
+## 3. Fail-Closed Allergen Safety, PAL Separation & Evidence Graph
 
-`macros.food` enforces **fail-closed** safety rules for allergens and strict diet labels:
+`macros.food` enforces **fail-closed** tri-state safety rules for allergens, precautionary statements (PAL), and strict diet labels:
 
-- **Allergens (15 EU/US canonical allergens):** A food or composite recipe is never auto-tagged `*_free` unless allergen evidence is complete. On recipes and Open Dishes, `allergen_evidence` reports both `contains` (detected allergens) and `unknown_ingredients` (any ingredient lacking verified allergen metadata).
-- **Incomplete Micronutrient / Macro Panels:** Diet tags such as `low_sugar`, `keto`, or `low_sodium` are **withheld** when the underlying nutrient (`sugar_g`, `carbs_g`, `sodium_mg`, etc.) is missing (`null`) rather than treating `null` as `0`.
-- **Honest Portion & Meal Totals:** `parse_meal` and `resolve_meal` never invent gram weights for unknown household units (`convert_portion` returns explicit unresolved status instead of silent 100 g substitution), and meal totals always surface `unresolved_count` and `incomplete_nutrients`.
+- **Strict Tri-State Allergen Filtering (`allergen_mode=strict`):** Covers 15 EU/US canonical allergens **plus JP/KR mandatory `buckwheat`** (`soba`, `메밀`, `そば`) and hidden allergen sources (`lysozyme`/`E1105` → eggs, `caseinate`/`whey` → milk, `E322` lecithin soy/sunflower ambiguity, `isinglass` EU fining exemption). In `strict` mode (the default across MCP `search_food`, `find_alternatives`, and `compare_foods`), products with **unknown allergen status** (missing or truncated ingredient panel) are **rejected** rather than silently passing as safe. Precautionary *"may contain"* (PAL) traces are stored separately from direct `contains` declarations.
+- **Honest `absence_semantics` & `*_free` Tags:** Packaged foods lacking an ingredient panel are never inferred `dairy_free`, `nut_free`, or `gluten_free`. Every evidence response carries an explicit `absence_semantics` statement (e.g., *"not listed in declared ingredients; cross-contact unknown"*).
+- **3-Level Epistemic Evidence Graph (`L1 → L2 → L3`):**
+  1. **L1 Product Declarations:** Revision-scoped ingredient, allergen, PAL, and live government recall status (`matched | possibly_affected | insufficient_identifiers | no_matching_notice_found` — never *"safe"*).
+  2. **L2 Concept & Regulatory Facts:** Jurisdiction- and date-bound (`valid_from`, `valid_to`, `review_by`) additive & allergen-source determinations anchored on INS/E-number, FDA UNII, ChEBI, FoodOn, Wikidata QID, EUR-Lex Reg. 1333/2008, and 21 CFR. Published openly as the Zenodo-ready [`additive_regulatory_atlas_v1/`](../additive_regulatory_atlas_v1/).
+  3. **L3 Measured Lab Chemistry & Footprint Totals:** Measured 18 amino acids (incl. Leucine), purines, raw fructose/glucose/lactose/polyols, EPA/DHA, and choline extracted from `DE BLS 4.0` (`CC-BY-4.0`) and `USDA` (`CC0`), plus AGRIBALYSE 3.2 (`Etalab-2.0`) / CONCITO CO₂e `P10–P90` bands propagated on **raw input ingredient mass** (never reduced by nutrient retention factors).
+- **Two-Lane Rights Isolation & Safety-Monotonic Offline Linking:** All offline neural models (`ingredient_span_linker_v1`, `sku_matcher_v1`, `reformulation_verifier_v1`) are trained strictly on `Lane A` commercial-cleared corpora (`rights_leaks == 0`, zero ODbL/NC/ND data) and enforce **`final = rules ∪ NN`** monotonicity — an offline neural model can add a missing allergen/PAL flag, never erase a deterministic rule hit.
+- **Incomplete Panels & Honest Portions:** Diet tags (`low_sugar`, `keto`, etc.) are withheld when nutrients are `null`; `parse_meal` and `convert_portion` never silently fabricate missing gram weights.
 
 ---
 
@@ -78,4 +83,4 @@ Every production index and engine release must pass automated regression gates b
 | **Golden Regression Gate** | 641 permitted-source golden cases (exact staples, multilingual queries, barcodes, portions, chains, allergens, diet fail-closed, cooking physics) | **641 / 641 (100.0%) PASS** |
 | **Sealed Multilingual Blind Retrieval** | 10,000 unseen real-world meal & food intents across 8 language groups (`en`, `es`, `fr`, `de`, `ja`, `ko`, `zh`, `ru`/`uk`) | **99.02% precision · 0 unsafe allergen claims** |
 | **Rights & License Leak Check** | Automated index scan for pending-rights tables (`es_bedca`, `in_ifct_2017`, `br_taco`, `fao_wafct_2019`) | **0 leaks** |
-| **Public Live Verifier** | Reproducible stdlib script anyone can run right now (`python3 evals/public_verify.py`) | **22 / 22 PASS** |
+| **Public Live Verifier** | Reproducible stdlib script anyone can run right now (`python3 evals/public_verify.py`) | **29 / 29 PASS** |
